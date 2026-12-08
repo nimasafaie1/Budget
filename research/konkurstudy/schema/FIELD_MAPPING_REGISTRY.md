@@ -1,7 +1,7 @@
 # رجیستری نگاشت فیلدها — Pilot v0.1 به Schema v1
 
-وضعیت: طراحی S5.2؛ قواعد زیر برای پیاده‌سازی آینده‌اند و هنوز Adapter اجرا نشده است.
-نسخه رجیستری: 1.0-draft
+وضعیت: طراحی هم‌تراز‌شده S5.5-D؛ Adapter هنوز پیاده‌سازی یا اجرا نشده است.
+نسخه رجیستری: 1.1-draft
 دامنه: چهار پایلوت قلم‌چی موجود در شاخه پژوهشی.
 مرجع مقصد: `research/konkurstudy/schema/exam.schema.json`
 
@@ -82,7 +82,7 @@
 ## 5. نگاشت شواهد
 
 - هر عضو `exam.source_evidence[]` و هر `syllabus_rows[i].source_evidence` به یک evidence مستقل تبدیل شود.
-- `evidence_id` پایدار و یکتا از شناسه آزمون، نوع شاهد و شماره ترتیبی ساخته شود؛ شناسه تولیدی باید در Manifest ثبت شود.
+- قاعده شناسه ترتیبی منسوخ است؛ شناسه evidence فقط با canonical input pointer-based بخش 7.3 ساخته شود.
 - `source_type` برای شاهد صفحه جزئیات `detail_page` است، مگر نوع دیگری صریحاً اثبات شده باشد.
 - `source_url` از URL صفحه جزئیات یا URL صریح منبع مربوط می‌آید؛ URL حدسی ممنوع.
 - `locator` محدوده خط/صفحه عیناً حفظ می‌شود. اگر مبدأ locator ندارد، null.
@@ -238,3 +238,34 @@ Container آرایه `/exam/source_evidence` و containerهای مشابه Rule 
 `canonical_input = ["chapalma-adapter-id-v1","evidence",exam_id,source_json_pointer]`
 
 Serialization برابر JSON compact با UTF-8، بدون BOM و رشته‌های Unicode NFC است. Hash کامل SHA-256 و شناسه `ev1_<64 lowercase hex>` خواهد بود. source_json_pointer به عضو evidence اشاره می‌کند، نه propertyهای آن. الگوریتم و canonical input در generated_identifiers ذخیره می‌شوند. collision یا canonical-input mismatch موجب توقف blocking است.
+
+
+---
+
+## الحاقیه هنجاری S5.5-D — رفع قواعد منسوخ و نسخه 1.1
+
+این الحاقیه متن‌های متعارض قدیمی‌تر را supersede می‌کند.
+
+### 1. قاعده نهایی evidence ID
+
+هر عبارت قدیمی این سند که شناسه evidence را با شماره ترتیبی، ترتیب پیمایش یا نوع شاهد تولید می‌کند، **منسوخ و فاقد اعتبار اجرایی** است.
+
+قاعده یگانه:
+`canonical_input = ["chapalma-adapter-id-v1","evidence",exam_id,source_json_pointer]`
+
+- JSON serialization فشرده، UTF-8، بدون BOM و رشته‌های Unicode NFC.
+- SHA-256 کامل lowercase.
+- قالب ID: `ev1_<64 lowercase hex>`.
+- pointer به node حامل evidence اشاره می‌کند، نه propertyهای آن.
+- ورودی canonical و الگوریتم در generated_identifiers ثبت می‌شود.
+- collision یا canonical-input mismatch برابر blocker است.
+
+### 2. تقدم نگاشت confidence و verification
+
+هر قاعده قدیمی که confidence چندسطحی سطح آزمون را به high یا medium تقلیل می‌دهد، برای این چهار پایلوت superseded است. confidence چندسطحی سطح آزمون در Manifest عیناً حفظ و unresolved/blocking می‌شود تا تصمیم مقصد تصویب شود.
+
+هر نگاشت verification فقط مطابق جدول exact-match بخش 2 الحاقیه S5.5-B و تکمیل آن در همین سند مجاز است. بازخوانی مستقل همان صفحه هرگز cross_checked نیست. verification سطح syllabus row فقط raw text در Manifest می‌ماند و enum سطح آزمون را تعیین نمی‌کند.
+
+### 3. نسخه و تقدم
+
+نسخه جاری این سند `1.1-draft` است. در صورت تعارض با متن‌های قبلی، این الحاقیه و جدول Rule IDهای بخش 1 الحاقیه S5.5-B مرجع‌اند. Rule behavior بدون ارتقای نسخه و ثبت Rule ID جدید تغییر نمی‌کند.
