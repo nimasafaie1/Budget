@@ -83,7 +83,7 @@ Normalization, if later required by the Adapter, is a separate explicit transfor
 | RT09 | Ensure object formatting differences do not cause false failures | Compare parsed data, not raw JSON bytes |
 | RT10 | Inject a deliberate mutation in a temporary in-memory copy (for example null to 0 or a changed Persian character) | Preservation comparator detects the difference |
 | RT11 | Ensure no real pilot file is an input to the test | Test inventory contains only the synthetic fixture |
-| RT12 | Confirm source artifacts and working branch remain unchanged by the test design | No source, pilot, Schema, validator, or operational artifact modified |
+| RT12 | Confirm protected source artifacts remain untouched | No source, pilot, Schema, validator, or operational artifact modified; only explicitly approved S4 documentation and synthetic fixtures may be committed on the research branch |
 
 ## 5. Comparison algorithm requirements
 
