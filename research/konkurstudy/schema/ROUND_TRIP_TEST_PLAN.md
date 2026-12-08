@@ -11,7 +11,7 @@ The test is about preservation across serialization, not about whether source ex
 ## 2. Scope and safety boundaries
 
 In scope:
-- A fully synthetic Schema v1 fixture.
+- A fully synthetic Schema v1 document fixture and a separate synthetic Mapping Manifest fixture.
 - A written test contract for document and manifest round-trip behavior.
 - Exact preservation checks for Persian text, evidence strings, URLs, identifiers, page ranges, arrays, numbers, and explicit nulls.
 - A comparison method that distinguishes JSON data equality from byte-for-byte file equality.
@@ -56,6 +56,8 @@ The Mapping Manifest is separate from the Schema v1 document. It must be round-t
 
 The manifest must not be silently folded into the Schema v1 document, whose objects reject undeclared properties.
 
+The synthetic manifest fixture uses an all-zero SHA-256 sentinel explicitly marked as non-real. It is only a preservation test value and must never be treated as the digest of a source file.
+
 ### 3.3 No silent normalization
 
 Round-trip code must not:
@@ -79,38 +81,42 @@ Normalization, if later required by the Adapter, is a separate explicit transfor
 | RT05 | Preserve page-range integers and the original page-range source text | Exact values and array order retained |
 | RT06 | Preserve IDs, URLs, enums, confidence reasons, and QA issue strings | Exact value equality |
 | RT07 | Preserve array ordering for sections, syllabus rows, page ranges, evidence, and evidence references | Same ordered sequences |
-| RT08 | Round-trip the Mapping Manifest independently | Deep equality; every source and target value remains available |
+| RT08 | Round-trip the synthetic Mapping Manifest independently | Deep equality; every source and target value remains available |
 | RT09 | Ensure object formatting differences do not cause false failures | Compare parsed data, not raw JSON bytes |
-| RT10 | Inject a deliberate mutation in a temporary in-memory copy (for example null to 0 or a changed Persian character) | Preservation comparator detects the difference |
-| RT11 | Ensure no real pilot file is an input to the test | Test inventory contains only the synthetic fixture |
+| RT10 | Inject deliberate mutations in temporary in-memory copies (for example null to 0 or a changed Persian character) | Preservation comparator detects each difference |
+| RT11 | Ensure no real pilot file is an input to either round-trip test | Test inventory contains only the two synthetic fixtures |
 | RT12 | Confirm protected source artifacts remain untouched | No source, pilot, Schema, validator, or operational artifact modified; only explicitly approved S4 documentation and synthetic fixtures may be committed on the research branch |
 
 ## 5. Comparison algorithm requirements
 
 The future runner should:
-1. Read the fixture as UTF-8 JSON.
-2. Keep an in-memory deep copy of the parsed object as the baseline.
+1. Read each fixture as UTF-8 JSON.
+2. Keep an in-memory deep copy of each parsed object as its baseline.
 3. Serialize to UTF-8 JSON in a temporary test location.
 4. Parse the serialized output.
 5. Serialize and parse one more time.
-6. Compare the final parsed object with the baseline using deep structural equality.
+6. Compare the final parsed object with its baseline using deep structural equality.
 7. On failure, report the smallest differing JSON Pointer and show expected/actual types and values without truncating Persian text.
 8. Run explicit assertions for null-preservation, raw-text equality, array ordering, and manifest preservation.
-9. Never write to the fixture itself or any source/pilot file.
+9. Never write to either fixture or any source/pilot file.
 
-The comparison must distinguish a missing property from a property whose value is null.
+The comparison must distinguish a missing property from a property whose value is null. It must also detect a changed string code point or changed trailing whitespace.
 
-## 6. Synthetic fixture
+## 6. Synthetic fixtures
 
-Primary document fixture:
+Schema v1 document:
 - `research/konkurstudy/tests/schema-v1/roundtrip-preservation-v1.json`
 
-It is synthetic and uses reserved `example.invalid` URLs. It is not a real exam record and must never be counted as a collected exam.
+Mapping Manifest:
+- `research/konkurstudy/tests/schema-v1/roundtrip-manifest.synthetic.json`
+
+Both are synthetic. The document uses reserved `example.invalid` URLs. The manifest contains a clearly labelled all-zero SHA sentinel, not a real digest. Neither fixture is a real exam or source artifact and neither may be counted as collected exam data.
 
 ## 7. Acceptance criteria
 
 S4 design is ready for implementation planning only when:
-- the synthetic fixture validates against the existing Schema v1 and semantic validator;
+- the synthetic Schema v1 document validates against the existing Schema v1 and semantic validator;
+- both fixtures parse as JSON and have explicit expected round-trip outcomes;
 - all planned test cases have explicit expected outcomes;
 - preservation semantics are unambiguous;
 - no real pilot or source file is modified;
@@ -121,6 +127,6 @@ Execution of the round-trip runner, Adapter implementation, and any conversion o
 ## 8. Known limitations and open decisions
 
 - Schema v1 does not define a schema for the separate Mapping Manifest. Its formal schema may be designed in a later, separately approved task.
-- This fixture tests preservation of represented values, not the correctness of mapping from legacy pilot v0.1 fields.
+- These fixtures test preservation of represented values, not the correctness of mapping from legacy pilot v0.1 fields.
 - A successful round-trip cannot verify that a page number refers to the correct page in a textbook or PDF.
-- No PDF bytes, actual question text, or answer-key pairing are represented by this synthetic fixture.
+- No PDF bytes, actual question text, or answer-key pairing are represented by these synthetic fixtures.
