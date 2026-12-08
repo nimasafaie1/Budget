@@ -137,7 +137,7 @@ def validate_registry(document: Any) -> list[str]:
             if not _is_nonempty_string(code) or not CODE_RE.fullmatch(code):
                 errors.append(f"{where} code format invalid")
             else:
-                if kind in PREFIX and not code.startswith(PREFIX[kind]):
+                if isinstance(kind, str) and kind in PREFIX and not code.startswith(PREFIX[kind]):
                     errors.append(f"{where} code prefix mismatch")
                 if code in codes:
                     errors.append(f"duplicate global code: {code}")
@@ -181,7 +181,7 @@ def validate_registry(document: Any) -> list[str]:
         if not canonical_evidence:
             errors.append(f"{where} canonical name lacks evidence")
         elif _is_nonempty_string(canonical):
-            if not any(normalize(item.get("observed_value", "")) == normalize(canonical) for item in canonical_evidence):
+            if not any(isinstance(item.get("observed_value"), str) and normalize(item["observed_value"]) == normalize(canonical) for item in canonical_evidence):
                 errors.append(f"{where} canonical evidence value mismatch")
 
         aliases = entity.get("aliases")
@@ -200,7 +200,7 @@ def validate_registry(document: Any) -> list[str]:
                 continue
             if not isinstance(refs, list) or not refs:
                 errors.append(f"{awhere} evidence_ids must be non-empty")
-            elif any(not isinstance(ref, str) or ref not in local_evidence or local_evidence[ref].get("supports") != "alias" or normalize(local_evidence[ref].get("observed_value", "")) != normalize(value) for ref in refs):
+            elif any(not isinstance(ref, str) or ref not in local_evidence or local_evidence[ref].get("supports") != "alias" or not isinstance(local_evidence[ref].get("observed_value"), str) or normalize(local_evidence[ref]["observed_value"]) != normalize(value) for ref in refs):
                 errors.append(f"{awhere} evidence reference invalid")
             key = normalize(value)
             if key in names:
