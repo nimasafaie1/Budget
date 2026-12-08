@@ -1,9 +1,9 @@
 # قرارداد طراحی Adapter از Pilot v0.1 به Schema v1
 
-وضعیت: قرارداد طراحی به‌روزشده در S5.5-B؛ هنوز پیاده‌سازی یا اجرای تبدیل انجام نشده است.
+وضعیت: قرارداد طراحی هم‌تراز‌شده در S5.5-D؛ هنوز پیاده‌سازی یا اجرای تبدیل انجام نشده است.
 دامنه: تبدیل یک‌طرفه، کنترل‌شده و قابل ممیزی چهار پایلوت قلم‌چی. فایل‌های پایلوت اصلی فقط‌خواندنی هستند.
 
-نسخه قرارداد: 1.1-draft\n\n## 1. هدف و مرز مسئولیت
+نسخه قرارداد: 1.2-draft\n\n## 1. هدف و مرز مسئولیت
 
 Adapter داده‌های موجود را به Schema v1 نگاشت می‌کند؛ مجاز نیست داده مفقود را حدس بزند، تعارض را رفع کند، متن مبدأ را بازنویسی کند یا بودجه‌بندی را به توزیع واقعی سؤال تبدیل کند.
 
@@ -22,6 +22,18 @@ Adapter داده‌های موجود را به Schema v1 نگاشت می‌کن�
 - `MAPPING_MANIFEST_SPEC.md`: ساختار و معیار پوشش Manifest.
 
 در تعارض میان این اسناد، Schema v1 مرجع ساختار مقصد است؛ اصول حفظ داده و عدم حدس این قرارداد بر ساده‌سازی تبدیل مقدم‌اند. هر تعارض حل‌نشده موجب توقف و ثبت unresolved item می‌شود.
+
+## نسخه‌های هنجاری اسناد مکمل (S5.5-D)
+
+| سند | نسخه مرجع |
+|---|---|
+| ADAPTER_V1_CONTRACT.md | 1.2-draft |
+| FIELD_MAPPING_REGISTRY.md | 1.1-draft |
+| SECTION_MAPPING_RULES.md | 1.1-draft |
+| MAPPING_MANIFEST_SPEC.md | 1.1-draft |
+| ADAPTER_V1_TEST_PLAN.md | 1.3-draft |
+| PILOT_V01_FIELD_COVERAGE_MATRIX.md | 1.0.0 |
+| PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md | 1.0.0 |
 
 ## 3. ورودی و خروجی
 
@@ -149,3 +161,71 @@ S5.2 فقط اسناد طراحی و قواعد نگاشت را تثبیت می�
 ### D. نسخه و تقدم
 
 این الحاقیه قرارداد Adapter را به نسخه 1.1 ارتقا می‌دهد. هر پیاده‌سازی باید mode را اجباری دریافت کند؛ مقدار پیش‌فرض ممنوع است.
+
+
+---
+
+## الحاقیه هنجاری S5.5-D — وضعیت اجرا، expected paths و نسخه‌های سازگار (نسخه 1.2)
+
+این الحاقیه در هر مورد تعارض، بر متن قدیمی‌تر همین قرارداد و الحاقیه‌های پیشین تقدم دارد.
+
+### 1. معنای قطعی execution.status و readiness
+
+دو مفهوم مستقل‌اند و نباید در یک فیلد ادغام شوند:
+
+- `execution.status` فقط نتیجه اجرای فنی حالت انتخابی است:
+  - `planned`: هنوز شروع نشده.
+  - `running`: در حال اجرا.
+  - `completed`: اجرای انتخاب‌شده تا انتها انجام شده و خروجی‌های الزامی همان mode تولید/ثبت شده‌اند؛ وجود unresolvedهای blocking به‌تنهایی این وضعیت را به blocked تبدیل نمی‌کند.
+  - `blocked`: اجرای mode به علت پیش‌شرط یا مانع فنی پیش از تکمیل متوقف شده و بسته خروجی الزامی کامل نشده است.
+  - `failed`: اجرای آغازشده به خطای فنی/یکپارچگی غیرقابل‌بازیابی رسیده است.
+- `conversion_readiness` در Conversion QA:
+  - `blocked`: دست‌کم یک unresolved با impact=blocking یا یک Gate تبدیل نهایی باز است.
+  - `eligible_for_independent_review`: هیچ blocker شناخته‌شده‌ای باقی نمانده؛ این وضعیت به‌تنهایی مجوز تبدیل یا پذیرش نیست.
+- `acceptance_status` در Conversion QA:
+  - `not_assessed`, `accepted`, `rejected`, `deferred`.
+  - در پایان Dry Run مقدار آن `not_assessed` است.
+
+بنابراین یک Dry Run می‌تواند از نظر اجرای فنی `completed` و هم‌زمان از نظر `conversion_readiness=blocked` باشد. واژه completed هرگز به معنی accepted یا مجاز بودن schema_valid_conversion نیست.
+
+اگر preflight مانع آغاز Dry Run شود یا خروجی‌های الزامی Manifest/QA تولید نشوند، execution.status=blocked است. اگر اجرا آغاز شده و به خطای فنی غیرقابل‌بازیابی برسد، failed است.
+
+### 2. وضعیت اعتبارسنجی مقصد در mapping_dry_run
+
+در `mapping_dry_run`:
+- `target.document_status=not_generated`.
+- `target.output_path=null`.
+- `target_presence=not_generated` برای تمام mappingها.
+- `target_schema_valid=not_applicable`.
+- `target_semantic_valid=not_applicable`.
+- null یا `not_run` جایگزین این دو وضعیت نمی‌شود؛ چون سند مقصد در این mode موضوع اعتبارسنجی نیست.
+- نبود فایل JSON مقصد باید با filesystem assertion آزموده شود؛ null بودن output_path به‌تنهایی کافی نیست.
+
+در `schema_valid_conversion`، این دو فیلد فقط پس از اجرای واقعی validator می‌توانند pass/fail شوند.
+
+### 3. مرجع expected/missing paths
+
+فایل `PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` نسخه 1.0.0 مرجع مکمل ماتریس مسیرهای مشاهده‌شده است. این دو ماتریس نقش متفاوت دارند:
+- FIELD_COVERAGE_MATRIX: مسیرهایی که واقعاً در چهار JSON مشاهده شده‌اند.
+- EXPECTED_SOURCE_PATHS_MATRIX: وضعیت حضور هر الگوی مسیر در هر پایلوت و وضعیت دانسته/ندانسته بودن انتظار از آن.
+
+تا زمانی که قرارداد رسمی Pilot v0.1 یا سند معتبر مستقل، required بودن یک مسیر غایب را ثابت نکند، وضعیت غیبت `not_established` است و نباید به `missing_expected_fields` تبدیل شود. از این ماتریس هیچ missing اجباری استنتاج نمی‌شود. مسیرهای حاضر همیشه inventory می‌شوند؛ مسیرهای غایب فقط در صورت ارتقای مستند expectation به `required` وارد missing_expected_fields می‌شوند.
+
+### 4. نسخه‌های سازگار اسناد
+
+نسخه‌های طراحی مورد استفاده برای هر اجرای آینده:
+- Adapter Contract: `1.2-draft`
+- Field Mapping Registry: `1.1-draft`
+- Section Mapping Rules: `1.1-draft`
+- Mapping Manifest Spec: `1.1-draft`
+- Adapter Test Plan: `1.3-draft`
+- Pilot observed-path coverage matrix: `1.0.0`
+- Pilot expected-source-paths matrix: `1.0.0`
+- Target Schema: شناسه و نسخه واقعی از `exam.schema.json` ثبت شود؛ این سند نسخه Schema را تغییر نمی‌دهد.
+- Entity Code Registry: نسخه و SHA واقعی فایل Registry در Manifest ثبت شود؛ هیچ candidate با وضعیت proposed قابل resolve نهایی نیست.
+
+هر تغییر در Rule behavior، expectation status یا ماتریس مسیرها مستلزم ارتقای نسخه سند مربوط و ثبت دقیق نسخه/Blob SHA در Manifest است.
+
+### 5. مرز مجوز
+
+این هم‌ترازسازی فقط قرارداد طراحی است. نه پیاده‌سازی Adapter، نه mapping_dry_run و نه schema_valid_conversion را مجاز نمی‌کند. اجرای Dry Run نیازمند تأیید صریح جداگانه کاربر پس از ممیزی این اسناد است.
