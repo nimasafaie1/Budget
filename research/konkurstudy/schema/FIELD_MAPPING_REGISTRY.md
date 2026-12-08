@@ -229,3 +229,12 @@ Container آرایه `/exam/source_evidence` و containerهای مشابه Rule 
 ### 6. قاعده نگاشت confidence سطح آزمون
 
 در چهار پایلوت، confidence سطح آزمون متن چندسطحی دارد (مثلاً اطمینان زیاد به فراداده و متوسط به تجزیه صفحه). این متن‌ها به high یا medium تقلیل داده نمی‌شوند. مقصد confidence برابر unknown فقط در صورت وجود دلیل صریح و غیرمبهم؛ تا زمانی که قرارداد مقصد اجازه حفظ چندسطحی ندهد، این مسیر در Dry Run unresolved با impact=blocking است. confidence_reason و متن خام کامل در Manifest حفظ شوند.
+
+
+### 7. تقدم الگوریتم شناسه evidence
+
+قاعده قدیمی بخش 5 که شناسه را بر اساس شماره ترتیبی توصیف می‌کرد، با این بند جایگزین می‌شود: شناسه evidence فقط از pointer دقیق عضو آرایه evidence ساخته می‌شود؛ ترتیب پیمایش یا شماره ترتیبی مستقل ورودی الگوریتم نیست.
+
+`canonical_input = ["chapalma-adapter-id-v1","evidence",exam_id,source_json_pointer]`
+
+Serialization برابر JSON compact با UTF-8، بدون BOM و رشته‌های Unicode NFC است. Hash کامل SHA-256 و شناسه `ev1_<64 lowercase hex>` خواهد بود. source_json_pointer به عضو evidence اشاره می‌کند، نه propertyهای آن. الگوریتم و canonical input در generated_identifiers ذخیره می‌شوند. collision یا canonical-input mismatch موجب توقف blocking است.
