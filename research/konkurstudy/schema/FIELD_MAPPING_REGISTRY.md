@@ -200,3 +200,32 @@ Rule IDهای فوق برای اجرای ماشینی‌اند. wildcard به م
 - فرزندان `qa` با `QA-PRESERVE-001` پوشش داده می‌شوند.
 - فرزندان `notes` و سایر آرایه/آبجکت‌های فاقد مقصد با `GENERIC-UNMAPPED-001` ثبت می‌شوند؛ هر child node نیز entry مستقل دارد.
 - هر pointer که در این جدول یا ماتریس پوشش صریحاً قابل طبقه‌بندی نباشد، باید با `GENERIC-UNMAPPED-001` ثبت و از نظر blocking بودن ارزیابی شود؛ قاعده نباید بی‌صدا حذف شود.
+
+
+### 4. تکمیل Rule IDهای ارجاع‌شده در ماتریس پوشش
+
+| Rule ID | مسیر | رفتار |
+|---|---|---|
+| `EVIDENCE-PROPERTY-001` | `/exam/source_evidence/*/{lines,text}` | مقدار خام property عیناً در Manifest؛ نوع text خلاصه/نقل‌قول جداگانه ثبت شود |
+| `SYLLABUS-EVIDENCE-LOCATOR-001` | `/syllabus_rows/*/source_evidence` | رشته locator/متن خام حفظ؛ evidence_id فقط با قاعده pointer-based و text_kind صریح تولید شود |
+| `EXAM-SECTION-ATTRIBUTES-001` | count/duration/mandatory/optional/scope مربوط به بخش‌ها | فقط طبق SECTION_MAPPING_RULES؛ اتصال مبهم unresolved و blocking |
+| `EXAM-UNMAPPED-001` | فراداده فاقد مقصد، مانند notes، temporal_status و total duration | هر node در Manifest حفظ؛ فرزندان نیز inventory مستقل دارند |
+
+Container آرایه `/exam/source_evidence` و containerهای مشابه Rule ساختاری `GENERIC-STRUCTURAL-001` می‌گیرند؛ خود عضو evidence با `EVIDENCE-EXPAND-001` و propertyهایش با `EVIDENCE-PROPERTY-001` ثبت می‌شوند.
+
+### 5. تکمیل جدول verification_status برای چهار پایلوت
+
+چهار مقدار واقعی سطح آزمون در ماتریس پوشش، به‌صورت دقیق و نه fuzzy، در این جدول آمده‌اند:
+
+| مقدار دقیق | مقصد |
+|---|---|
+| `source page reopened independently; internal consistency issue remains unresolved` | independently_rechecked |
+| `صفحه در دو بازخوانی مستقل (بازکردن از فهرست و بازکردن مستقیم URL) بررسی شد؛ متن خطوط کلیدی یکسان بود.` | independently_rechecked |
+| `صفحه از لینک فهرست مرکزی باز و سپس با URL مستقیم بار دوم بازخوانی شد؛ متن خطوط کلیدی یکسان بود.` | independently_rechecked |
+| `detail page opened twice independently; visible text matched` | independently_rechecked |
+
+این‌ها بازخوانی مستقل همان صفحه/منبع‌اند؛ هیچ‌کدام cross_checked نیستند. متن‌های verification_status در syllabus rowها فقط در Manifest حفظ می‌شوند و enum سطح آزمون را تعیین نمی‌کنند.
+
+### 6. قاعده نگاشت confidence سطح آزمون
+
+در چهار پایلوت، confidence سطح آزمون متن چندسطحی دارد (مثلاً اطمینان زیاد به فراداده و متوسط به تجزیه صفحه). این متن‌ها به high یا medium تقلیل داده نمی‌شوند. مقصد confidence برابر unknown فقط در صورت وجود دلیل صریح و غیرمبهم؛ تا زمانی که قرارداد مقصد اجازه حفظ چندسطحی ندهد، این مسیر در Dry Run unresolved با impact=blocking است. confidence_reason و متن خام کامل در Manifest حفظ شوند.
