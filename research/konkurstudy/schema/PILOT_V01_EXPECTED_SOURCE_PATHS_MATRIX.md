@@ -23,7 +23,7 @@
 
 | JSON Pointer pattern | P13-EXP | P20-MATH | P20-HUM | P20-EXP | Rule ID |
 |---|---|---|---|---|---|
-| `` | present | present | present | present | `GENERIC-UNMAPPED-001` |
+| `""` | present | present | present | present | `GENERIC-STRUCTURAL-001` |
 | `/exam` | present | present | present | present | `GENERIC-STRUCTURAL-001` |
 | `/exam/academic_year` | present | present | present | present | `EXAM-ACADEMIC-YEAR-NORM-001` |
 | `/exam/confidence` | present | present | present | present | `EXAM-CONFIDENCE-EXACT-001` |
