@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.1",
+  "exam": {
+    "exam_id": "kanoon-1405-09-20-12-exp",
+    "institution": "قلم‌چی",
+    "grade": "دوازدهم",
+    "field": "تجربی",
+    "academic_year": "۱۴۰۵–۱۴۰۶",
+    "exam_date_fa": "جمعه ۲۰ آذر ۱۴۰۵",
+    "exam_date_iso": null,
+    "exam_title": "آزمون قلم‌چی ۲۰ آذر ۱۴۰۵، دوازدهم تجربی",
+    "exam_type": "جمع‌بندی",
+    "exam_theme": "جمع‌بندی پاییز: کل کتاب دهم و یازدهم + دوازدهم اختیاری",
+    "delivery_mode": null,
+    "grade12_question_count_announced": 40,
+    "grade12_question_count_optional": true,
+    "grade10_11_question_count_announced": 100,
+    "grade10_11_scope_note": "در صفحه آمده است که داوطلب یکی یا هر دو پایه دهم و یازدهم را پاسخ می‌دهد.",
+    "grade12_duration_minutes": 60,
+    "grade10_11_duration_minutes": 120,
+    "total_exam_duration_minutes": 180,
+    "optional_grade10_11_section_present": true,
+    "general_booklet_optional": null,
+    "detail_url": "https://konkurstudy.ir/school/plan/exams/gh-t-1405-09-20",
+    "source_index_url": "https://konkurstudy.ir/school/plan/exams",
+    "source_claimed_origin": "برنامه رسمی قلم‌چی",
+    "source_evidence": [
+      {
+        "lines": "L4-L11",
+        "text": "عنوان آزمون، تاریخ جمعه ۲۰ آذر ۱۴۰۵، نوع جمع‌بندی، و تفکیک ۱۰۰ سؤال دهم و یازدهم از ۴۰ سؤال اختیاری دوازدهم؛ زمان‌ها ۱۲۰ و ۶۰ دقیقه."
+      },
+      {
+        "lines": "L14-L38",
+        "text": "چهار ردیف بخش دوازدهم شامل زیست ۳، فیزیک ۳، شیمی ۳ و ریاضی ۳."
+      },
+      {
+        "lines": "L91-L92",
+        "text": "پیوند آزمون قبلی/بعدی و ادعای اخذ بودجه‌بندی از برنامه رسمی قلم‌چی همراه با هشدار امکان تغییر برنامه."
+      }
+    ],
+    "confidence": "high for visible exam metadata and subject labels; medium for page-range parsing because rendered text concatenates the final page number and question count",
+    "verification_status": "detail page opened twice independently; visible text matched",
+    "temporal_status": "scheduled future exam relative to 2026-12-08; no claim that the exam has already been held",
+    "notes": [
+      "This is announced syllabus data, not measured question distribution from an actual exam paper.",
+      "Grade 12 is explicitly optional on this exam page.",
+      "The page lists no geology row in the grade-12 section; this is recorded as not listed, not inferred as a universal exclusion.",
+      "The grade 10 and 11 sections are outside this grade-12 pilot record.",
+      "The exam's Persian date is retained; no ISO date is assigned."
+    ]
+  },
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-exp-bio3",
+      "subject": "زیست ۳",
+      "book_or_course": "زیست‌شناسی ۳",
+      "topic": "فصل‌های ۱ تا ۳",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 46
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۴۶",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L16-L20: زیست ۳؛ فصل‌های ۱ تا ۳؛ ص ۱ تا ۴۶؛ ۱۰ سؤال",
+      "confidence": "medium",
+      "verification_status": "صفحه دو بار بازخوانی شد؛ جداکردن ۱۰ سؤال از انتهای شماره صفحه بر اساس الگوی متن انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-exp-phy3",
+      "subject": "فیزیک ۳",
+      "book_or_course": "فیزیک ۳",
+      "topic": "فصل‌های ۱ و ۲",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 41
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۴۱",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L22-L26: فیزیک ۳؛ فصل‌های ۱ و ۲؛ ص ۱ تا ۴۱؛ ۱۰ سؤال",
+      "confidence": "medium",
+      "verification_status": "صفحه دو بار بازخوانی شد؛ جداکردن ۱۰ سؤال از انتهای شماره صفحه بر اساس الگوی متن انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-exp-chem3",
+      "subject": "شیمی ۳",
+      "book_or_course": "شیمی ۳",
+      "topic": "فصل‌های ۱ و ۲",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 44
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۴۴",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L28-L32: شیمی ۳؛ فصل‌های ۱ و ۲؛ ص ۱ تا ۴۴؛ ۱۰ سؤال",
+      "confidence": "medium",
+      "verification_status": "صفحه دو بار بازخوانی شد؛ جداکردن ۱۰ سؤال از انتهای شماره صفحه بر اساس الگوی متن انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-exp-math3",
+      "subject": "ریاضی ۳",
+      "book_or_course": "ریاضی ۳",
+      "topic": "پایه مرتبط ریاضی ۱ و ریاضی ۲",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 53
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۵۳",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L34-L38: ریاضی ۳؛ پایه مرتبط ریاضی ۱ و ریاضی ۲؛ ص ۱ تا ۵۳؛ ۱۰ سؤال",
+      "confidence": "medium",
+      "verification_status": "صفحه دو بار بازخوانی شد؛ جداکردن ۱۰ سؤال از انتهای شماره صفحه بر اساس الگوی متن انجام شده است"
+    }
+  ],
+  "qa": {
+    "sum_of_listed_grade12_subject_question_counts": 40,
+    "page_announced_grade12_question_count": 40,
+    "discrepancy": null,
+    "discrepancy_status": "consistent_on_visible_page",
+    "grade12_subjects_listed": [
+      "زیست ۳",
+      "فیزیک ۳",
+      "شیمی ۳",
+      "ریاضی ۳"
+    ],
+    "geology_row_listed": false,
+    "geology_interpretation": "not listed on this page; no further inference",
+    "actual_paper_question_distribution": "not checked; no actual question paper used",
+    "required_follow_up": "در صورت استفاده از این رکورد برای آزمون‌های برگزارشده، وضعیت برگزاری و دفترچه واقعی جداگانه بررسی شود."
+  }
+}
