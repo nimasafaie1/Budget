@@ -1,7 +1,7 @@
 # مشخصات Mapping Manifest — Adapter v1
 
-وضعیت: طراحی S5.2؛ این سند مشخصات خروجی است، نه پیاده‌سازی.
-نسخه: 1.0-draft
+وضعیت: مشخصات طراحی هم‌تراز‌شده S5.5-D؛ پیاده‌سازی نشده است.
+نسخه: 1.1-draft
 
 ## 1. هدف
 
@@ -28,6 +28,8 @@ Manifest باید برای هر ورودی مستقل تولید شود و هم�
 | execution.mode | enum | mapping_dry_run/schema_valid_conversion؛ اجباری و بدون default |\n| execution.status | enum | planned/running/completed/blocked/failed |
 | execution.started_at | string/null | زمان فقط در صورت ثبت واقعی |
 | execution.completed_at | string/null | زمان فقط در صورت ثبت واقعی |
+| conversion_readiness | enum | blocked/eligible_for_independent_review؛ در Conversion QA |
+| acceptance_status | enum | not_assessed/accepted/rejected/deferred؛ در Conversion QA |
 
 ## 3. رکوردهای field_mappings
 
@@ -40,7 +42,7 @@ Manifest باید برای هر ورودی مستقل تولید شود و هم�
 | source_presence | enum | present/missing |
 | source_value | any | مقدار دقیق مبدأ؛ null واقعی نیز ثبت شود |
 | target_json_pointer | string/null | مسیر مقصد یا null |
-| target_presence | enum | present/null/omitted |
+| target_presence | enum | present/null/omitted/not_generated |
 | target_value | any | مقدار واقعی مقصد؛ در صورت نبود مقصد null همراه target_presence |
 | mapping_rule_id | string | شناسه قاعده از رجیستری نگاشت |
 | mapping_registry_version | string | نسخه رجیستری |
@@ -135,8 +137,10 @@ Conversion QA باید حداقل این خلاصه‌ها را از Manifest ا
 - blocking_unresolved_count
 - warning_count
 - source_hash_preserved
-- target_schema_valid
-- target_semantic_valid
+- target_schema_valid: pass/fail/not_applicable
+- target_semantic_valid: pass/fail/not_applicable
+- conversion_readiness: blocked/eligible_for_independent_review
+- acceptance_status: not_assessed/accepted/rejected/deferred
 - evidence_references_valid
 - section_references_valid
 - pilot_specific_assertions
@@ -145,8 +149,10 @@ Conversion QA باید حداقل این خلاصه‌ها را از Manifest ا
 
 ## 8. توقف و وضعیت نهایی
 
-- وجود هر unresolved با impact=blocking مانع اعلام completed/accepted است.
-- وضعیت completed فقط به معنی پایان اجرای فنی است؛ به معنی پذیرش داده نیست.
+- وجود unresolved با impact=blocking مانع conversion_readiness=eligible_for_independent_review و مانع acceptance_status=accepted است؛ اما به‌تنهایی execution.status را از completed به blocked تغییر نمی‌دهد.
+- execution.status=completed فقط به معنی پایان فنی اجرای mode انتخابی و تولید خروجی‌های الزامی آن mode است.
+- execution.status=blocked زمانی است که پیش‌شرط مانع تکمیل اجرای mode شده باشد؛ failed برای خطای فنی غیرقابل‌بازیابی در اجرای آغازشده است.
+- پایان Dry Run با unresolvedهای blocking می‌تواند execution.status=completed و conversion_readiness=blocked داشته باشد.
 - پذیرش نیازمند بازبینی مستقل Manifest، Conversion QA و خروجی Schema است.
 - اگر فایل مبدأ قبل و بعد SHA یکسان نداشته باشد، اجرای تبدیل failed تلقی می‌شود و هیچ خروجی پذیرفته نیست.
 
@@ -227,3 +233,50 @@ Test Plan باید دست‌کم این موارد را اجرا کند:
 - generated evidence ID از pointer همین node رشته‌ای ساخته شود؛ الگوریتم pointer-based بخش 5 در FIELD_MAPPING_REGISTRY و بردار C-40/C-45 Test Plan اعمال شود.
 
 برای `/exam/source_evidence/*/text` نیز تا زمانی که لفظ‌به‌لفظ بودن شاهد صریحاً اثبات نشده، `text_kind=analyst_summary` است.
+
+
+---
+
+## الحاقیه هنجاری S5.5-D — وضعیت‌ها، نسخه و expected paths (نسخه 1.1)
+
+### 1. نسخه‌های مرجع
+
+این Manifest باید نسخه دقیق تمام قراردادهای مورد استفاده را ثبت کند:
+- Adapter Contract `1.2-draft`
+- Field Mapping Registry `1.1-draft`
+- Section Mapping Rules `1.1-draft`
+- Mapping Manifest Spec `1.1-draft`
+- Adapter Test Plan `1.3-draft`
+- Observed Path Matrix `1.0.0`
+- Expected Source Path Matrix `1.0.0`
+
+نسخه به‌تنهایی کافی نیست؛ Blob SHA هر سند نیز باید در conversion provenance ثبت شود. این فهرست فقط baseline طراحی S5.5-D است و باید در صورت تغییر اسناد به‌روزرسانی شود.
+
+### 2. source inventory و missing expected
+
+- مسیرهای حاضر فقط در source_inventory ثبت می‌شوند؛ هر JSON Pointer موجود دقیقاً یک node و یک mapping مستقل دارد.
+- مسیر غایب فقط وقتی در `missing_expected_fields` ثبت می‌شود که ماتریس `PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` برای همان pilot_id و pointer وضعیت `required` داشته باشد.
+- `optional` یا `not_applicable` غایب، missing محسوب نمی‌شود.
+- `not_established` یعنی شواهد کافی برای required/optional/not_applicable وجود ندارد؛ در این وضعیت missing تولید نمی‌شود و unresolved از نوع expectation_policy با impact=blocking برای completeness ادعایی ثبت می‌شود.
+- مقدار null در مسیر حاضر همچنان inventory present است و missing نیست.
+
+### 3. مدل نهایی statusها
+
+در سربرگ Manifest:
+- `execution.status`: planned/running/completed/blocked/failed.
+- `conversion_readiness`: blocked/eligible_for_independent_review.
+- `acceptance_status`: not_assessed/accepted/rejected/deferred.
+
+در Conversion QA:
+- `target_schema_valid` و `target_semantic_valid`: pass/fail/not_applicable.
+- برای mapping_dry_run هر دو باید `not_applicable` باشند.
+- برای schema_valid_conversion فقط پس از اجرای واقعی validator مقدار pass یا fail مجاز است.
+- در پایان mapping_dry_run مقدار `acceptance_status=not_assessed` است.
+
+### 4. target_presence
+
+enum نهایی `target_presence` برابر `present/null/omitted/not_generated` است. در mapping_dry_run تمام mappingها `not_generated` هستند؛ target_value و target_json_pointer باید مطابق این وضعیت null/خالی بمانند و نباید وانمود شود که مقصدی ساخته شده است.
+
+### 5. کنترل نهایی completion
+
+Dry Run فقط وقتی execution.status=completed می‌گیرد که Manifest و Conversion QA کامل تولید شده باشند، source hash قبل/بعد کنترل شده باشد و همه assertions فنی mode اجرا شده باشند. وجود blocker در محتوا readiness را blocked می‌کند، نه اینکه نتیجه اجرای فنی را بازنویسی کند.
