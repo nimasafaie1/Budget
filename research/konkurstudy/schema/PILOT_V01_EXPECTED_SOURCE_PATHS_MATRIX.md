@@ -1,6 +1,6 @@
 # ماتریس انتظار مسیرهای منبع — چهار پایلوت v0.1
 
-- نسخه: 1.0.0
+- نسخه: 1.0.1
 - وضعیت: baseline محافظه‌کارانه؛ هیچ مسیر غایبی بدون سند منبع، required اعلام نشده است.
 - دامنه: چهار JSON پایلوت allowlist؛ فقط خواندن.
 - مکمل: `PILOT_V01_FIELD_COVERAGE_MATRIX.md`.
@@ -18,6 +18,12 @@
 - `not_established`: شواهد موجود برای تعیین required/optional/not_applicable کافی نیست؛ غیبت نباید به missing تبدیل شود و باید unresolved از نوع expectation_policy با impact=blocking برای ادعای completeness ثبت شود.
 
 در این نسخه، مسیرهای مشاهده‌شده با `present` و مسیرهای غایب با `not_established` ثبت می‌شوند. هیچ مسیر غایبی به‌صورت حدسی required، optional یا not_applicable اعلام نشده است.
+
+## تفسیر Rule ID در ماتریس
+
+ستون `Rule ID` در جدول زیر، Rule مربوط به نگاشت node در حالت `present` است و به‌تنهایی Rule مسیر غایب را تعیین نمی‌کند. اگر در نسخه آینده و بر اساس سند معتبر، یک مسیر برای پایلوت مشخص `required` شود و در منبع غایب باشد، رکورد آن در `missing_expected_fields` باید از Rule مستقل `GENERIC-MISSING-EXPECTED-001` در `FIELD_MAPPING_REGISTRY.md` استفاده کند. Rule مسیر حاضر هرگز جایگزین Rule مسیر غایب نیست.
+
+در نسخه 1.0.1 هیچ مسیر غایبی به `required` ارتقا داده نشده و هیچ `missing_expected_fields` جدیدی از این ماتریس نتیجه نمی‌شود.
 
 ## ماتریس حضور و انتظار
 
