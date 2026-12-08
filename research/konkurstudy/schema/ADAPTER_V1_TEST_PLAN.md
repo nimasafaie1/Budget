@@ -1,7 +1,7 @@
 # برنامه آزمون اختصاصی Adapter v1 — S5.3
 
 وضعیت: طراحی و مستندسازی؛ Adapter در این مرحله پیاده‌سازی یا اجرا نمی‌شود.
-نسخه: 1.3-draft
+نسخه: 1.4-draft
 مبنای اصلاح: ممیزی مستقل S5.3-A؛ موارد S53-A01 تا S53-A05
 دامنه: چهار پایلوت قلم‌چی Pilot v0.1 در شاخه پژوهشی.
 
@@ -211,7 +211,7 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 - تأیید جداگانه کاربر برای پیاده‌سازی/اجرای Adapter.
 - تثبیت نسخه دقیق Schema، Registry، Contract، Manifest Spec و این Test Plan.
 - تصویب رجیستری کد institution/field برای schema_valid_conversion؛ در غیر این صورت mapping_dry_run همچنان می‌تواند از نظر فنی اجرا و تکمیل شود، اما conversion_readiness=blocked و acceptance_status=not_assessed باقی می‌ماند.
-- تعیین رفتار dry-run در حضور unresolvedهای blocking.
+- کنترل انطباق پیاده‌سازی با رفتار تثبیت‌شده S5.5-D برای unresolvedهای blocking و قبولی آزمون‌های C-49 تا C-55؛ تصمیم‌گیری مجدد درباره این رفتار لازم نیست.
 - آماده بودن محیط مجزا و staging خارج از منابع اصلی.
 
 ### Gate B — PASS فنی
@@ -379,6 +379,8 @@ C-23 تا C-47 به آزمون‌های مشترک افزوده شدند؛ تع�
 | C-53 | expected path غایب با status=required | دقیقاً یک missing_expected_fields entry و یک mapping مرتبط تولید شود |
 | C-54 | path غایب با status=optional یا not_applicable | missing_expected_fields تولید نشود |
 | C-55 | path غایب با status=not_established | missing جعل نشود؛ unresolved expectation_policy با impact=blocking ثبت شود |
+| C-56 | کامل بودن design_provenance | دقیقاً یک رکورد برای هر 10 document_id الزامی؛ path/version/Git Blob SHA معتبر و غیرخالی؛ schema_id و schema_version مقصد ثبت؛ SHAها با baseline همان اجرا برابر | 
+| C-57 | Rule مسیر غایب required | missing mapping باید از `GENERIC-MISSING-EXPECTED-001` استفاده کند؛ Rule تبدیل مقدار مسیر حاضر نباید به‌جای آن استفاده شود |
 
 ### نسخه‌های سند در اجرای آزمون
 
