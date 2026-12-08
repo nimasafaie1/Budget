@@ -1,7 +1,7 @@
 # برنامه آزمون اختصاصی Adapter v1 — S5.3
 
 وضعیت: طراحی و مستندسازی؛ Adapter در این مرحله پیاده‌سازی یا اجرا نمی‌شود.
-نسخه: 1.2-draft
+نسخه: 1.3-draft
 مبنای اصلاح: ممیزی مستقل S5.3-A؛ موارد S53-A01 تا S53-A05
 دامنه: چهار پایلوت قلم‌چی Pilot v0.1 در شاخه پژوهشی.
 
@@ -183,13 +183,16 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 
 ## 9. وضعیت اجرا، اعتبار Schema و دروازه‌ها
 
-### 9.1 دو حالت اجرایی مجزا
+### 9.1 دو حالت اجرایی مجزا — نسخه هنجاری S5.5-D
 
 **A. mapping_dry_run**
-- مجاز برای تحلیل نگاشت و تولید Manifest/Conversion QA در staging، فقط پس از تأیید صریح اجرای آن.
-- تا زمانی که کدهای institution و field در رجیستری مصوب نشده‌اند، JSON نهایی Schema v1 تولید نمی‌شود.
-- unresolved مربوط به کد تأییدنشده در Manifest با category=`unapproved_code` و impact=`blocking` ثبت می‌شود.
-- در این حالت `execution.status=blocked` است؛ وضعیت اعتبار Schema مقصد `not_run` یا null در Conversion QA می‌ماند و نباید PASS گزارش شود.
+- اجرای آن فقط پس از تأیید صریح جداگانه کاربر مجاز است.
+- خروجی الزامی: Mapping Manifest و Conversion QA در staging؛ JSON مقصد نباید تولید شود.
+- تا زمانی که کدهای institution و field approved نشده‌اند، unresolved از نوع `unapproved_code` با impact=`blocking` ثبت می‌شود؛ این blocker readiness را blocked می‌کند، نه لزوماً اجرای فنی را.
+- اگر اجرای Dry Run آغاز و تا انتها انجام شود و Manifest/QA کامل تولید شوند، `execution.status=completed` است؛ هم‌زمان `conversion_readiness=blocked` و `acceptance_status=not_assessed` ثبت می‌شود.
+- اگر پیش‌شرط فنی مانع تکمیل خروجی‌ها شود، `execution.status=blocked`؛ اگر اجرای آغازشده با خطای فنی غیرقابل‌بازیابی متوقف شود، `failed`.
+- `target.document_status=not_generated`، `target.output_path=null`، همه `target_presence=not_generated`، و `target_schema_valid=not_applicable` و `target_semantic_valid=not_applicable` الزامی‌اند.
+- تست باید نبود واقعی فایل مقصد را روی staging کنترل کند؛ null بودن output_path کافی نیست.
 
 **B. schema_valid_conversion**
 - فقط پس از تصویب کدهای institution/field و رفع سایر موانع نگاشت قابل اجراست.
@@ -213,12 +216,12 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 
 ### Gate B — PASS فنی
 - C-01 تا C-22 و تمام آزمون‌های اختصاصی و Mutation طبق انتظار اجرا شوند.
-- در mapping_dry_run، فقط کیفیت Inventory/Mapping/Manifest قابل PASS است؛ اعتبار Schema مقصد not_run باقی می‌ماند و اجرای کلی blocked است.
+- در mapping_dry_run، کیفیت فنی Inventory/Mapping/Manifest/QA می‌تواند PASS شود؛ target_schema_valid و target_semantic_valid باید not_applicable باشند. اگر بسته خروجی کامل و اجرای mode تمام شده باشد execution.status=completed است؛ conversion_readiness در صورت وجود blocker برابر blocked می‌ماند.
 - در schema_valid_conversion، اعتبار Schema و Semantic QA باید واقعاً اجرا و PASS شوند.
 - هش هیچ مبدأیی تغییر نکند.
 - ارجاع evidence/section شکسته وجود نداشته باشد.
 - همه unresolvedها و warningها گزارش شوند.
-- هر پایلوت دارای blocker در وضعیت blocked بماند، نه completed/accepted.
+- هر پایلوت دارای blocker باید conversion_readiness=blocked و acceptance_status غیر از accepted داشته باشد؛ execution.status مستقل و تابع تکمیل فنی همان mode است.
 
 ### Gate C — پذیرش مستقل
 - بازبینی انسانی JSON v1، Manifest و Conversion QA.
@@ -359,3 +362,24 @@ C-23 تا C-47 به آزمون‌های مشترک افزوده شدند؛ تع�
 | شناسه | سناریو | معیار PASS |
 |---|---|---|
 | C-48 | P20-EXP: وجود count/duration دهم‌ویازدهم در exam metadata در برابر قاعده section دوازدهم‌محور | تعارض در Manifest به‌صورت unresolved/blocking ثبت شود؛ section دهم/یازدهم حدسی ساخته نشود؛ هیچ فیلدی حذف نشود |
+
+
+---
+
+## الحاقیه هنجاری S5.5-D — تست وضعیت‌ها و expected paths (نسخه 1.3)
+
+### C-49 تا C-55 — آزمون‌های افزوده
+
+| شناسه | سناریو | معیار PASS |
+|---|---|---|
+| C-49 | Dry Run کامل همراه unresolved blocking | execution.status=completed، conversion_readiness=blocked، acceptance_status=not_assessed |
+| C-50 | Dry Run متوقف‌شده در preflight | execution.status=blocked؛ بسته خروجی ناقص/غایب به‌عنوان completed گزارش نشود |
+| C-51 | اعتبارسنجی مقصد در Dry Run | target_schema_valid و target_semantic_valid دقیقاً not_applicable؛ نه null و نه not_run |
+| C-52 | عدم تولید JSON مقصد | فایل مقصد واقعاً در staging وجود نداشته باشد؛ output_path=null و document_status=not_generated |
+| C-53 | expected path غایب با status=required | دقیقاً یک missing_expected_fields entry و یک mapping مرتبط تولید شود |
+| C-54 | path غایب با status=optional یا not_applicable | missing_expected_fields تولید نشود |
+| C-55 | path غایب با status=not_established | missing جعل نشود؛ unresolved expectation_policy با impact=blocking ثبت شود |
+
+### نسخه‌های سند در اجرای آزمون
+
+Test Report باید نسخه و Blob SHA تمام اسناد فهرست‌شده در الحاقیه S5.5-D قرارداد Adapter را ثبت کند. تغییر هرکدام بین دو اجرا، اجرای تکرارپذیری را نامعتبر می‌کند مگر نسخه‌ها صریحاً ثابت شده باشند.
