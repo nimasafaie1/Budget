@@ -32,10 +32,10 @@ Adapter داده‌های موجود را به Schema v1 نگاشت می‌کن�
 | ADAPTER_V1_CONTRACT.md | 1.2-draft |
 | FIELD_MAPPING_REGISTRY.md | 1.1-draft |
 | SECTION_MAPPING_RULES.md | 1.1-draft |
-| MAPPING_MANIFEST_SPEC.md | 1.1-draft |
-| ADAPTER_V1_TEST_PLAN.md | 1.3-draft |
+| MAPPING_MANIFEST_SPEC.md | 1.2-draft |
+| ADAPTER_V1_TEST_PLAN.md | 1.4-draft |
 | PILOT_V01_FIELD_COVERAGE_MATRIX.md | 1.0.0 |
-| PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md | 1.0.0 |
+| PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md | 1.0.1 |
 
 ## 3. ورودی و خروجی
 
@@ -207,7 +207,7 @@ S5.2 فقط اسناد طراحی و قواعد نگاشت را تثبیت می�
 
 ### 3. مرجع expected/missing paths
 
-فایل `PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` نسخه 1.0.0 مرجع مکمل ماتریس مسیرهای مشاهده‌شده است. این دو ماتریس نقش متفاوت دارند:
+فایل `PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` نسخه 1.0.1 مرجع مکمل ماتریس مسیرهای مشاهده‌شده است. این دو ماتریس نقش متفاوت دارند:
 - FIELD_COVERAGE_MATRIX: مسیرهایی که واقعاً در چهار JSON مشاهده شده‌اند.
 - EXPECTED_SOURCE_PATHS_MATRIX: وضعیت حضور هر الگوی مسیر در هر پایلوت و وضعیت دانسته/ندانسته بودن انتظار از آن.
 
@@ -219,10 +219,10 @@ S5.2 فقط اسناد طراحی و قواعد نگاشت را تثبیت می�
 - Adapter Contract: `1.2-draft`
 - Field Mapping Registry: `1.1-draft`
 - Section Mapping Rules: `1.1-draft`
-- Mapping Manifest Spec: `1.1-draft`
-- Adapter Test Plan: `1.3-draft`
+- Mapping Manifest Spec: `1.2-draft`
+- Adapter Test Plan: `1.4-draft`
 - Pilot observed-path coverage matrix: `1.0.0`
-- Pilot expected-source-paths matrix: `1.0.0`
+- Pilot expected-source-paths matrix: `1.0.1`
 - Target Schema: شناسه و نسخه واقعی از `exam.schema.json` ثبت شود؛ این سند نسخه Schema را تغییر نمی‌دهد.
 - Entity Code Registry: نسخه و SHA واقعی فایل Registry در Manifest ثبت شود؛ هیچ candidate با وضعیت proposed قابل resolve نهایی نیست.
 
