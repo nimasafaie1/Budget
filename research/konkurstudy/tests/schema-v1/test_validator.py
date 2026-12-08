@@ -282,3 +282,50 @@ def test_t22_incomplete_source_file_metadata_rejected_semantically():
         for item in semantic_errors(document)
     )
 
+
+
+def test_semantic_validator_handles_unhashable_entity_ids():
+    document = copy.deepcopy(BASE)
+    document["exam_sections"][0]["section_id"] = ["not", "hashable"]
+    document["syllabus_rows"][0]["section_id"] = ["not", "hashable"]
+    errors = semantic_errors(document)
+    assert any("invalid section_id" in item for item in errors)
+    assert any("missing or invalid section_id" in item for item in errors)
+
+
+def test_semantic_validator_handles_unhashable_evidence_ids_and_references():
+    document = copy.deepcopy(BASE)
+    document["evidence"][0]["evidence_id"] = {"not": "hashable"}
+    document["exam"]["evidence_ids"] = [{"not": "hashable"}]
+    errors = semantic_errors(document)
+    assert any("invalid evidence_id" in item for item in errors)
+    assert any("invalid evidence_id reference" in item for item in errors)
+
+
+def test_semantic_validator_handles_unhashable_duplicate_id_candidates():
+    document = copy.deepcopy(BASE)
+    document["exam_sections"].append({
+        **copy.deepcopy(document["exam_sections"][0]),
+        "section_id": ["unhashable"],
+    })
+    errors = semantic_errors(document)
+    assert any("invalid section_id" in item for item in errors)
+
+
+def test_count_status_handles_non_integer_counts_without_crashing():
+    document = copy.deepcopy(BASE)
+    document["exam_sections"][0]["announced_question_count"] = "one"
+    document["syllabus_rows"][0]["announced_question_count"] = "one"
+    outcome = result(document)
+    assert outcome["schema_errors"]
+    assert outcome["derived_count_status"] == "not_comparable"
+
+
+def test_validate_document_returns_schema_and_semantic_diagnostics_for_bad_ids():
+    document = copy.deepcopy(BASE)
+    document["exam_sections"][0]["section_id"] = {"bad": "id"}
+    document["syllabus_rows"][0]["section_id"] = {"bad": "id"}
+    outcome = result(document)
+    assert outcome["schema_errors"]
+    assert outcome["semantic_errors"]
+    assert outcome["valid"] is False
