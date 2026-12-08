@@ -153,3 +153,65 @@ Conversion QA باید حداقل این خلاصه‌ها را از Manifest ا
 ## 9. نگهداری
 
 Manifest در کنار خروجی آزمایشی، با همان شناسه conversion_id و بدون نوشتن روی فایل مبدأ نگهداری می‌شود. مسیر دقیق و نام‌گذاری staging باید پیش از پیاده‌سازی در طرح اجرایی S5.3 تصویب شود.
+
+
+---
+
+## الحاقیه اجرایی S5.5-B — Inventory و فهرست مسیرهای غایب (نسخه 1.1)
+
+این الحاقیه در تعارض با تعریف‌های کلی‌تر بخش‌های قبلی، مرجع شمارش و پوشش است.
+
+### 1. تعریف node و inventory
+
+برای هر سند JSON ورودی، traversal بازگشتی از ریشه انجام می‌شود. هر مقدار JSON موجود دقیقاً یک entry دارد:
+- ریشه سند با JSON Pointer برابر رشته خالی `""`.
+- هر object و هر array یک node مستقل است.
+- تمام مقادیر فرزند object و array نیز node مستقل‌اند.
+- scalarها، boolean، number، string و null هرکدام node مستقل‌اند.
+- object یا array خالی نیز node مستقل است.
+- نام کلیدها طبق RFC 6901 escape می‌شوند: ابتدا `~` به `~0` و سپس `/` به `~1`.
+- index آرایه به صورت عدد ده‌دهی بدون صفر پیشرو در pointer ثبت می‌شود.
+- ترتیب traversal برای خروجی پایدار: کلیدهای object به ترتیب lexical بر اساس رشته Unicode خام؛ اعضای array به ترتیب index.
+
+یک pointer موجود فقط یک بار در inventory مجاز است. container و فرزندان آن pointerهای متفاوت‌اند و دوباره‌شماری نیستند.
+
+### 2. ساختار source_inventory
+
+هر entry حداقل شامل:
+`json_pointer`, `json_type`, `presence=present`, `value`, `mapping_id`.
+
+مقدار null عیناً به عنوان JSON null ذخیره می‌شود. برای فایل‌های این دامنه، payload بزرگ وجود ندارد؛ بنابراین value کامل ثبت می‌شود و hash جایگزین value نیست.
+
+### 3. missing_expected_fields
+
+مسیر مورد انتظار اما غایب، node موجود نیست و نباید در source_inventory وارد شود. در فهرست مستقل `missing_expected_fields` ثبت شود:
+`json_pointer`, `presence=missing`, `mapping_id`, `mapping_rule_id`, `reason`.
+
+مسیرهای مورد انتظار فقط از ماتریس پوشش نسخه‌دار چهار پایلوت/قرارداد استخراج می‌شوند؛ Adapter حق ساخت مسیر مورد انتظار از حدس نام فیلد را ندارد. کلید اختیاری که در پایلوتی وجود ندارد، فقط وقتی missing محسوب می‌شود که ماتریس آن را برای همان پایلوت expected اعلام کرده باشد.
+
+### 4. شناسه و شمارش
+
+- `inventory_count` = تعداد entryهای source_inventory.
+- `source_field_count` = تعداد nodeهای موجود غیرریشه؛ ریشه در inventory_count هست ولی source_field_count نیست.
+- `missing_expected_field_count` = تعداد missing_expected_fields.
+- `mapping_count` = تعداد mappingهای مسیرهای موجود به‌علاوه mappingهای missing مورد انتظار.
+- باید `mapping_count = inventory_count + missing_expected_field_count` برقرار باشد.
+- هر inventory entry و هر missing entry دقیقاً به یک mapping_id یکتا متصل است.
+- mapping_idها در یک Manifest یکتا و تکرارناپذیرند.
+- هیچ mapping اضافی بدون source inventory یا missing entry مجاز نیست.
+- QA شمارش‌ها فقط از این مجموعه‌ها محاسبه می‌شود.
+
+### 5. قواعد Mapping و وضعیت مقصد
+
+هر node موجود باید یک mapping مستقل داشته باشد؛ برای containerها نیز mapping ثبت می‌شود، حتی اگر نقش آن صرفاً ساختاری باشد. `target_presence` فقط یکی از present/null/omitted/not_generated است. در حالت Dry Run همه targetها `not_generated` هستند و هیچ مقدار مقصدی ادعا نمی‌شود.
+
+### 6. آزمون انطباق
+
+Test Plan باید دست‌کم این موارد را اجرا کند:
+- pointer خالی ریشه.
+- object/array تو‌در‌تو و خالی.
+- کلید دارای `~` و `/`.
+- array با ترتیب ثابت.
+- null در کنار missing.
+- شمارش دقیق رابطه inventory/missing/mappings.
+- عدم تولید سند مقصد در Dry Run.
