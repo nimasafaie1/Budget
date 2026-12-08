@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "audit_status": "INITIAL_READ_ONLY_AUDIT",
+  "priority_order": [
+    "1405",
+    "1404",
+    "1403"
+  ],
+  "note": "Filename year is not necessarily the first exam-date year; store academic_year separately from filename_year and exam_date.",
+  "sources": [
+    {
+      "source_id": "gaj_1405",
+      "institute": "گاج",
+      "filename": "Gaj-Budget1405-[konkur.in].pdf",
+      "filename_year": 1405,
+      "academic_year": "1404-1405",
+      "pages": 31,
+      "bytes": 8029402,
+      "sha256": "fd1468d851f81ce44f1bce20ad6513a2637902bb116aeb14baf3087e9763b08a",
+      "text_pages": 31,
+      "extraction": "TEXT_AVAILABLE",
+      "priority": 1
+    },
+    {
+      "source_id": "kanoon_1405",
+      "institute": "قلم‌چی",
+      "filename": "Kanoon-Budget1405-[konkur.in].pdf",
+      "filename_year": 1405,
+      "academic_year": "1404-1405",
+      "pages": 102,
+      "bytes": 36405794,
+      "sha256": "cd6d097f5324e4a15dae5f528ca27a326142403723cc990dfb53c196385d268d",
+      "text_pages": 102,
+      "extraction": "MIXED_TEXT_AND_IMAGE; visual verification required",
+      "priority": 1
+    },
+    {
+      "source_id": "gaj_1404",
+      "institute": "گاج",
+      "filename": "Gaj-Budget1404-[konkur.in].pdf",
+      "filename_year": 1404,
+      "academic_year": "1403-1404",
+      "pages": 31,
+      "bytes": 6285420,
+      "sha256": "f170ff7177e84f622d1f14682773666cfb5c4a22486ce7f2ffe331709fc968de",
+      "text_pages": 31,
+      "extraction": "TEXT_AVAILABLE",
+      "priority": 2
+    },
+    {
+      "source_id": "kanoon_1404",
+      "institute": "قلم‌چی",
+      "filename": "Kanoon-Budget1404-[konkur.in].pdf",
+      "filename_year": 1404,
+      "academic_year": "1403-1404",
+      "pages": 77,
+      "bytes": 72610953,
+      "sha256": "a1b8664d0261e810d42630d624c1fee934fb1290c63333daf17a74fb0667f432",
+      "text_pages": 77,
+      "extraction": "IMAGE_DOMINANT; extracted text largely footer-only",
+      "priority": 2
+    },
+    {
+      "source_id": "gaj_1403",
+      "institute": "گاج",
+      "filename": "Gaj-Budget1403-[www.konkur.in].pdf",
+      "filename_year": 1403,
+      "academic_year": "1402-1403",
+      "pages": 30,
+      "bytes": 8307689,
+      "sha256": "65ed0f47907ef467e6b7b98a1193dd6a155c3f477bf2f1a4830b6e802aa82bfa",
+      "text_pages": 30,
+      "extraction": "TEXT_AVAILABLE",
+      "priority": 3
+    },
+    {
+      "source_id": "kanoon_1403",
+      "institute": "قلم‌چی",
+      "filename": "Kanoon1403-Budget-[www.konkur.in].pdf",
+      "filename_year": 1403,
+      "academic_year": "1402-1403",
+      "pages": 71,
+      "bytes": 61667153,
+      "sha256": "5285e170521264f68e157292f1f891f11c4fef60d7cb54519a543de1027ac0e6",
+      "text_pages": 71,
+      "extraction": "IMAGE_DOMINANT; extracted text largely footer-only",
+      "priority": 3
+    }
+  ],
+  "provenance": "Local read-only PDF inspection in current analysis session; source files were not modified or uploaded to this repository."
+}
