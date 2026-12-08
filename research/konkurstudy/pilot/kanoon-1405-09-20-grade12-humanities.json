@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1",
+  "exam": {
+    "exam_id": "kanoon-1405-09-20-12-humanities",
+    "institution": "قلم‌چی",
+    "grade": "دوازدهم",
+    "field": "انسانی",
+    "academic_year": "۱۴۰۵–۱۴۰۶",
+    "exam_date_fa": "جمعه ۲۰ آذر ۱۴۰۵",
+    "exam_date_iso": null,
+    "exam_title": "آزمون قلم‌چی ۲۰ آذر ۱۴۰۵، دوازدهم انسانی",
+    "exam_type": "جمع‌بندی",
+    "exam_theme": "جمع‌بندی پاییز: کل کتاب دهم و یازدهم + دوازدهم اختیاری",
+    "grade10_11_question_count_announced": 150,
+    "grade10_11_duration_minutes": 140,
+    "grade12_question_count_announced": 40,
+    "grade12_question_count_optional": true,
+    "grade12_duration_minutes": 40,
+    "total_exam_duration_minutes": 180,
+    "grade10_11_scope_note": "صفحه می‌گوید داوطلب از دهم و یازدهم یکی یا هر دو را پاسخ می‌دهد. بخش‌های دهم و یازدهم در رکورد بودجه‌بندی دوازدهم ادغام نشده‌اند.",
+    "detail_url": "https://konkurstudy.ir/school/plan/exams/gh-e-1405-09-20",
+    "source_index_url": "https://konkurstudy.ir/school/plan/exams",
+    "source_claimed_origin": "برنامه رسمی قلم‌چی",
+    "source_evidence": [
+      {
+        "lines": "L4-L11",
+        "text": "عنوان، تاریخ، نوع جمع‌بندی، ۱۵۰ سؤال اجباری در ۱۴۰ دقیقه، ۴۰ سؤال اختیاری دوازدهم در ۴۰ دقیقه و زمان کل ۱۸۰ دقیقه."
+      },
+      {
+        "lines": "L14-L56",
+        "text": "هفت درس بخش دوازدهم انسانی با مباحث و بازه صفحات."
+      },
+      {
+        "lines": "L57-L107",
+        "text": "بخش‌های دهم و یازدهم؛ به‌صورت مجزا از دوازدهم نگهداری شده‌اند."
+      },
+      {
+        "lines": "L108-L144",
+        "text": "بخش جداگانه «پایه» شامل دروس پایه؛ با پایه تحصیلی دوازدهم یکی فرض نشده است."
+      },
+      {
+        "lines": "L146-L147",
+        "text": "لینک آزمون قبلی/بعدی و توضیح منبع صفحه درباره برنامه رسمی قلم‌چی و احتمال تغییر برنامه."
+      }
+    ],
+    "confidence": "زیاد برای فراداده، فهرست هفت درس، مباحث و صفحات قابل‌مشاهده؛ تعداد سؤال هر درس در صفحه درج نشده و عمداً نامشخص مانده است.",
+    "verification_status": "صفحه از لینک فهرست مرکزی باز و سپس با URL مستقیم بار دوم بازخوانی شد؛ متن خطوط کلیدی یکسان بود.",
+    "temporal_status": "آزمون در تاریخ بررسی ۸ دسامبر ۲۰۲۶ هنوز در آینده است؛ توزیع واقعی سؤال ادعا نمی‌شود.",
+    "notes": [
+      "صفحه تعداد کل سؤال‌های اختیاری دوازدهم را ۴۰ اعلام می‌کند، اما سهم هر یک از هفت درس را مشخص نمی‌کند.",
+      "announced_question_count برای هر ردیف null است؛ تقسیم مساوی یا هر تخصیص دیگری حدس زده نشده است.",
+      "بخش پایه در خطوط ۱۰۸ تا ۱۴۴ یک بخش جداگانه در صفحه است و به‌عنوان پایه دوازدهم ثبت نشده است.",
+      "این داده‌ها بودجه‌بندی اعلام‌شده‌اند، نه توزیع واقعی سؤال‌های دفترچه.",
+      "PDF رسمی و دفترچه واقعی آزمون در این مرحله بررسی نشده‌اند.",
+      "تاریخ فارسی عیناً حفظ شده و تاریخ ISO تولید نشده است."
+    ]
+  },
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-mathstats3",
+      "subject": "ریاضی و آمار ۳",
+      "book_or_course": "ریاضی و آمار ۳",
+      "topic": "آمار و احتمال",
+      "subtopic": "درس ۱: شمارش؛ درس ۲: احتمال؛ درس ۳: چرخه آمار در حل مسائل",
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 44
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۴۴",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L16-L20",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-literature3",
+      "subject": "علوم و فنون ادبی ۳",
+      "book_or_course": "علوم و فنون ادبی ۳",
+      "topic": "فصل یکم و فصل دوم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 10,
+          "end": 56
+        }
+      ],
+      "page_range_source_text": "ص ۱۰ تا ۵۶",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L22-L26",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-sociology3",
+      "subject": "جامعه‌شناسی ۳",
+      "book_or_course": "جامعه‌شناسی ۳",
+      "topic": "درس‌های اول تا چهارم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 2,
+          "end": 41
+        }
+      ],
+      "page_range_source_text": "ص ۲ تا ۴۱",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L28-L32",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-arabic3",
+      "subject": "عربی ۳",
+      "book_or_course": "عربی ۳",
+      "topic": "درس‌های اول و دوم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 27
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۲۷",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L34-L38",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-history3",
+      "subject": "تاریخ ۳",
+      "book_or_course": "تاریخ ۳",
+      "topic": "درس‌های اول تا چهارم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 60
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۶۰",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L40-L44",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-geography3",
+      "subject": "جغرافیا ۳",
+      "book_or_course": "جغرافیا ۳",
+      "topic": "درس‌های اول تا سوم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 51
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۵۱",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L46-L50",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-humanities-philosophy2",
+      "subject": "فلسفه ۲",
+      "book_or_course": "فلسفه ۲",
+      "topic": "هستی و چیستی؛ جهان ممکنات؛ جهان علّی و معلولی؛ کدام تصویر از جهان",
+      "subtopic": "درس‌های ۱ تا ۴",
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 27
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۲۷",
+      "announced_question_count": null,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L52-L56",
+      "confidence": "زیاد برای متن قابل‌مشاهده؛ تعداد سؤال درس اعلام نشده",
+      "verification_status": "در دو بازخوانی یکسان؛ تعداد سؤال ردیف در منبع وجود ندارد"
+    }
+  ],
+  "qa": {
+    "syllabus_row_count": 7,
+    "sum_of_listed_grade12_subject_question_counts": null,
+    "page_announced_grade12_question_count": 40,
+    "discrepancy": "قابل محاسبه نیست؛ منبع تعداد سؤال هر یک از هفت ردیف را اعلام نکرده است.",
+    "discrepancy_status": "row_level_counts_not_provided",
+    "grade12_subjects_listed": [
+      "ریاضی و آمار ۳",
+      "علوم و فنون ادبی ۳",
+      "جامعه‌شناسی ۳",
+      "عربی ۳",
+      "تاریخ ۳",
+      "جغرافیا ۳",
+      "فلسفه ۲"
+    ],
+    "grade12_question_allocation": "نامشخص در منبع",
+    "actual_paper_question_distribution": "بررسی نشده؛ دفترچه واقعی استفاده نشده است.",
+    "official_program_pdf": "بررسی نشده.",
+    "separate_base_section": "صفحه یک بخش جداگانه با عنوان «پایه» دارد؛ این بخش با «دوازدهم» یکی فرض نشده است.",
+    "required_follow_up": "در صورت نیاز به تعداد سؤال هر درس، برنامه رسمی PDF یا دفترچه واقعی باید جداگانه بررسی شود."
+  }
+}
