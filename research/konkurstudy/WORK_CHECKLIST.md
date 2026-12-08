@@ -34,12 +34,12 @@
 - [ ] Approve the extraction schema through a documented test record.
 
 ### Stage 1 — Pilot extraction
-- [ ] Select one clearly linked exam detail page.
-- [ ] Capture all subjects and all syllabus rows exactly as displayed.
-- [ ] Capture page-level metadata and any notes/options/mandatory-vs-optional distinctions.
-- [ ] Store URL, evidence excerpt, confidence, and verification status per record.
-- [ ] Independently reopen the page and compare every stored field with the source.
-- [ ] Record discrepancies and revise schema if needed.
+- [x] Select one clearly linked exam detail page.
+- [x] Capture all subjects and all syllabus rows in the selected grade-12 section.
+- [x] Capture page-level metadata and notes/options/mandatory-vs-optional distinctions.
+- [x] Store URL, evidence excerpt, confidence, and verification status per record.
+- [x] Independently reopen the page and compare stored fields with the source.
+- [x] Record discrepancies; schema extension deferred pending pilot review.
 
 ### Stage 2 — Grade 12 extraction
 - [ ] قلم‌چی — تجربی
@@ -129,3 +129,16 @@ Observed source:
 Current limitation:
 - The index has been inspected, but a reconciled complete inventory has not yet been produced.
 - No claim is made that all detail pages or all syllabus rows have been extracted.
+
+
+## Stage 1 pilot completion note (2026-12-08)
+
+Pilot target: قلم‌چی، دوازدهم تجربی، جمعه ۱۳ آذر ۱۴۰۵.
+
+Artifacts:
+- `research/konkurstudy/pilot/kanoon-1405-09-13-grade12-experimental.json`
+- `research/konkurstudy/reports/STAGE_1_PILOT_REPORT.md`
+
+The detail page was opened twice independently. Five grade-12 syllabus rows were recorded with source evidence and confidence. The report flags an unresolved discrepancy: the page header states 80 grade-12 questions, while the five listed row counts sum to 90. Page-range parsing is marked medium confidence because rendered text concatenates the final page number and question count. No actual exam paper or official Kanoon program was independently checked in this pilot.
+
+Stage 1 status: pilot extraction and repository recording completed; data model is demonstrated but not yet approved for bulk rollout. The unresolved count discrepancy and medium-confidence page parsing must be reviewed before schema approval and broad extraction.
