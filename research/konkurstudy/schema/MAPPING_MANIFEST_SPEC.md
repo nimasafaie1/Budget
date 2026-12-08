@@ -24,8 +24,8 @@ Manifest باید برای هر ورودی مستقل تولید شود و هم�
 | adapter.version | string | نسخه دقیق Adapter |
 | target.schema_id | string | شناسه Schema مقصد |
 | target.schema_version | string | نسخه مقصد |
-| target.output_path | string/null | مسیر staging یا null پیش از تولید |
-| execution.status | enum | planned/running/completed/blocked/failed |
+| target.output_path | string/null | مسیر staging یا null پیش از تولید |\n| target.document_status | enum | not_generated/generated/schema_valid/invalid |
+| execution.mode | enum | mapping_dry_run/schema_valid_conversion؛ اجباری و بدون default |\n| execution.status | enum | planned/running/completed/blocked/failed |
 | execution.started_at | string/null | زمان فقط در صورت ثبت واقعی |
 | execution.completed_at | string/null | زمان فقط در صورت ثبت واقعی |
 
@@ -203,7 +203,7 @@ Manifest در کنار خروجی آزمایشی، با همان شناسه conv
 
 ### 5. قواعد Mapping و وضعیت مقصد
 
-هر node موجود باید یک mapping مستقل داشته باشد؛ برای containerها نیز mapping ثبت می‌شود، حتی اگر نقش آن صرفاً ساختاری باشد. `target_presence` فقط یکی از present/null/omitted/not_generated است. در حالت Dry Run همه targetها `not_generated` هستند و هیچ مقدار مقصدی ادعا نمی‌شود.
+هر node موجود باید یک mapping مستقل داشته باشد؛ برای containerها نیز mapping ثبت می‌شود، حتی اگر نقش آن صرفاً ساختاری باشد. `target_presence` فقط یکی از present/null/omitted/not_generated است؛ در mapping_dry_run تمام mappingها باید not_generated باشند. در حالت Dry Run همه targetها `not_generated` هستند و هیچ مقدار مقصدی ادعا نمی‌شود.
 
 ### 6. آزمون انطباق
 
@@ -215,3 +215,15 @@ Test Plan باید دست‌کم این موارد را اجرا کند:
 - null در کنار missing.
 - شمارش دقیق رابطه inventory/missing/mappings.
 - عدم تولید سند مقصد در Dry Run.
+
+
+### 7. نگاشت evidenceهای رشته‌ای در syllabus_rows
+
+در چهار پایلوت، `/syllabus_rows/*/source_evidence` یک رشته است و ممکن است هم‌زمان شناسه خطوط و توضیح شاهد را در یک مقدار ترکیب کند. تا زمانی که grammar قطعی و آزموده‌شده‌ای برای تفکیک locator از متن وجود ندارد:
+- کل رشته دقیقاً در Manifest حفظ شود.
+- به‌عنوان متن شاهد/یادداشت منبع با `text_kind=analyst_summary_or_locator_note` ثبت شود.
+- `locator=null` بماند؛ استخراج زیررشته locator با regex یا حدس ممنوع است.
+- اگر برای ساخت evidence مقصد از آن استفاده شود، `raw_text` برابر کل رشته مبدأ است و هیچ ادعایی مبنی بر نقل‌قول لفظی مطرح نمی‌شود.
+- generated evidence ID از pointer همین node رشته‌ای ساخته شود؛ الگوریتم pointer-based بخش 5 در FIELD_MAPPING_REGISTRY و بردار C-40/C-45 Test Plan اعمال شود.
+
+برای `/exam/source_evidence/*/text` نیز تا زمانی که لفظ‌به‌لفظ بودن شاهد صریحاً اثبات نشده، `text_kind=analyst_summary` است.
