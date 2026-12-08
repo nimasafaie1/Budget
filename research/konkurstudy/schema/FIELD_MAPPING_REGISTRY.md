@@ -132,3 +132,71 @@
 ## 10. معیار پذیرش
 
 تمام فیلدهای مبدأ حسابرسی‌پذیر؛ هیچ null/تعارضی اصلاح نشده؛ تمام ارجاعات معتبر؛ خروجی Schema و Semantic QA موفق؛ هش مبدأ قبل و بعد ثابت؛ و تمام موارد unmapped/ambiguous در گزارش آشکار باشند. عبور این معیارها هنوز جایگزین بررسی PDF واقعی نیست.
+
+
+---
+
+## الحاقیه اجرایی S5.5-B — شناسه قواعد و نگاشت وضعیت راستی‌آزمایی (نسخه 1.1)
+
+### 1. قرارداد شناسه Rule
+
+شناسه Ruleها در این سند پایدار، یکتا و case-sensitive هستند. هر mapping باید دقیقاً یک rule ID داشته باشد. Rule IDها با تغییر توضیح، تا وقتی معنا و رفتار قاعده عوض نشده، ثابت می‌مانند؛ تغییر رفتار مستلزم شناسه جدید و ارتقای نسخه رجیستری است.
+
+| Rule ID | دامنه مسیر/مفهوم | رفتار |
+|---|---|---|
+| `ROOT-SCHEMA-VERSION-001` | `/schema_version` | تولید نسخه ثابت مقصد فقط در حالت schema_valid_conversion؛ Dry Run بدون target |
+| `EXAM-ID-COPY-001` | `/exam/exam_id` | کپی دقیق |
+| `EXAM-INSTITUTION-RESOLVE-001` | `/exam/institution` | exact Registry resolve؛ تا approved نبودن blocking |
+| `EXAM-GRADE-EXACT-001` | `/exam/grade` | فقط واژه‌های دقیق پایه مصوب به 10/11/12؛ غیر از آن blocking |
+| `EXAM-FIELD-RESOLVE-001` | `/exam/field` | exact Registry resolve؛ تا approved نبودن blocking |
+| `EXAM-ACADEMIC-YEAR-NORM-001` | `/exam/academic_year` | تبدیل رقم/جداکننده فقط طبق قاعده ثبت‌شده و حفظ source_value |
+| `EXAM-DATE-FA-COPY-001` | `/exam/exam_date_fa` | کپی دقیق |
+| `EXAM-DATE-ISO-VALIDATE-001` | `/exam/exam_date_iso` | null حفظ؛ non-null فقط با اعتبارسنجی تقویمی |
+| `EXAM-TITLE-COPY-001` | `/exam/exam_title` | کپی دقیق |
+| `EXAM-TYPE-COPY-001` | `/exam/exam_type` | مقدار موجود کپی؛ missing فقط طبق expected-field matrix |
+| `EXAM-THEME-COPY-001` | `/exam/exam_theme` | مقدار موجود کپی؛ missing فقط طبق expected-field matrix |
+| `EXAM-URL-VALIDATE-001` | `/exam/detail_url`, `/exam/source_index_url` | مقدار دقیق و اعتبارسنجی URI؛ missing/null تفکیک شود |
+| `EXAM-CONFIDENCE-EXACT-001` | `/exam/confidence` | نگاشت فقط اگر کل متن دقیقاً یک سطح مصوب را نشان دهد؛ متن چندسطحی unknown در Manifest و unresolved |
+| `EXAM-VERIFICATION-EXACT-001` | `/exam/verification_status` | فقط جدول تصمیم بخش 2؛ متن ناشناخته unresolved و blocking |
+| `EXAM-UNMAPPED-001` | فیلدهای فراداده فاقد مقصد، مانند delivery_mode و total duration | حفظ کامل در Manifest با دلیل؛ critical بودن به unresolved جداگانه ارزیابی شود |
+| `SYLLABUS-ROW-ID-COPY-001` | `/syllabus_rows/*/syllabus_row_id` | کپی دقیق |
+| `SYLLABUS-SUBJECT-COPY-001` | `/syllabus_rows/*/subject` | کپی دقیق؛ درس با field اشتباه نشود |
+| `SYLLABUS-BOOK-COPY-001` | `/syllabus_rows/*/book_or_course` | کپی دقیق؛ null حفظ |
+| `SYLLABUS-TOPIC-COPY-001` | topic و subtopic | کپی دقیق؛ مقدار مشکوک اصلاح نشود |
+| `SYLLABUS-PAGES-COPY-001` | page_ranges و page_range_source_text | کپی دقیق؛ اعتبار معنایی جداگانه |
+| `SYLLABUS-COUNT-COPY-001` | announced_question_count | عدد/null عیناً؛ null صفر نیست |
+| `SYLLABUS-SCOPE-EXACT-001` | syllabus_scope_type | فقط عبارت‌های دقیق جدول scope؛ سایر موارد unknown/unresolved |
+| `SYLLABUS-EVIDENCE-EXPAND-001` | source_evidence در ردیف | تبدیل هر شاهد مستقل با حفظ text_kind |
+| `SYLLABUS-CONFIDENCE-EXACT-001` | confidence در ردیف | فقط نگاشت قطعی؛ متن چندسطحی unresolved |
+| `SYLLABUS-VERIFICATION-PRESERVE-001` | verification_status در ردیف | متن خام حفظ در Manifest؛ وضعیت ردیف از آن ارتقا داده نشود |
+| `EVIDENCE-EXPAND-001` | هر عضو source_evidence | یک evidence مستقل؛ خلاصه تحلیلگر نقل‌قول نیست |
+| `QA-PRESERVE-001` | `/qa` و تمام فرزندان | در Manifest حسابرسی شود؛ داده‌های QA مبدأ به‌عنوان evidence یا توزیع واقعی بازتفسیر نشوند |
+| `GENERIC-STRUCTURAL-001` | object/array container | mapping ساختاری؛ در Dry Run بدون target |
+| `GENERIC-UNMAPPED-001` | هر مسیر فاقد قاعده اختصاصی | unmapped با مقدار کامل و دلیل؛ در صورت اثر بر معنا unresolved |
+| `GENERIC-MISSING-EXPECTED-001` | مسیر مورد انتظار غایب در ماتریس | missing مستقل، بدون source_value و بدون تبدیل به null |
+
+Rule IDهای فوق برای اجرای ماشینی‌اند. wildcard به معنی تطبیق مسیر ساختاری مطابق الگوی ثبت‌شده است؛ رشته واقعی pointer همچنان در Manifest حفظ می‌شود.
+
+### 2. جدول تصمیم verification_status سطح آزمون
+
+نگاشت فقط با تطبیق عبارت کامل و شناخته‌شده انجام می‌شود؛ جست‌وجوی کلمه‌ای یا استنباط معنایی آزاد ممنوع است.
+
+| متن دقیق/الگوی دقیق مبدأ شناخته‌شده | مقصد |
+|---|---|
+| `source page reopened independently; internal consistency issue remains unresolved` | independently_rechecked |
+| `صفحه از لینک فهرست مرکزی باز و سپس با URL مستقیم بار دوم بازخوانی شد؛ متن خطوط کلیدی یکسان بود.` | independently_rechecked |
+| `صفحه در دو بازخوانی مستقل (بازکردن از فهرست و بازکردن مستقیم URL) بررسی شد؛ متن خطوط کلیدی یکسان بود.` | independently_rechecked |
+| `صفحه از لینک فهرست مرکزی باز و سپس با URL مستقیم بار دوم بازخوانی شد؛ متن خطوط کلیدی یکسان بود.` | independently_rechecked |
+| `detail page opened twice independently; visible text matched` | independently_rechecked |
+| `source page observed` | source_observed |
+| `not checked` | not_checked |
+| `conflicting evidence` | conflicting |
+
+این جدول فقط رشته‌های دقیق را پوشش می‌دهد. رشته‌های طولانی‌تر/دیگر پایلوت‌ها که هنوز در جدول نیستند، حتی اگر ظاهراً مشابه باشند، به‌صورت خودکار نگاشت نمی‌شوند؛ Dry Run باید آن‌ها را `unresolved` با impact=blocking گزارش کند. نگاشت ردیفی syllabus verification همچنان فقط متن خام در Manifest است و وضعیت سطح آزمون را تغییر نمی‌دهد.
+
+### 3. قواعد عمومی فیلدهای تو‌در‌تو
+
+- فرزندان آرایه‌های evidence با Rule ID اختصاصی `EVIDENCE-EXPAND-001` نگاشت می‌شوند؛ هر property فرزند نیز در inventory مستقل است و mapping مربوط به property از Rule IDهای `EVIDENCE-PROPERTY-001` استفاده می‌کند.
+- فرزندان `qa` با `QA-PRESERVE-001` پوشش داده می‌شوند.
+- فرزندان `notes` و سایر آرایه/آبجکت‌های فاقد مقصد با `GENERIC-UNMAPPED-001` ثبت می‌شوند؛ هر child node نیز entry مستقل دارد.
+- هر pointer که در این جدول یا ماتریس پوشش صریحاً قابل طبقه‌بندی نباشد، باید با `GENERIC-UNMAPPED-001` ثبت و از نظر blocking بودن ارزیابی شود؛ قاعده نباید بی‌صدا حذف شود.
