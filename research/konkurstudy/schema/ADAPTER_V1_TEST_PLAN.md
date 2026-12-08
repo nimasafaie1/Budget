@@ -352,3 +352,10 @@ C-23 تا C-47 به آزمون‌های مشترک افزوده شدند؛ تع�
 | C-45 | رشته ترکیبی locator/توضیح در syllabus source_evidence | کل مقدار raw_text حفظ؛ locator=null؛ هیچ regex/تقسیم حدسی انجام نشود |
 | C-46 | Dry Run mode در Manifest | execution.mode اجباری؛ target.document_status=not_generated؛ target output path null |
 | C-47 | text_kind برای تمام evidenceهای پایلوت | خلاصه تحلیلگر به‌عنوان نقل‌قول لفظی علامت‌گذاری نشود |
+
+
+### 8. آزمون سازگاری بین سندی
+
+| شناسه | سناریو | معیار PASS |
+|---|---|---|
+| C-48 | P20-EXP: وجود count/duration دهم‌ویازدهم در exam metadata در برابر قاعده section دوازدهم‌محور | تعارض در Manifest به‌صورت unresolved/blocking ثبت شود؛ section دهم/یازدهم حدسی ساخته نشود؛ هیچ فیلدی حذف نشود |
