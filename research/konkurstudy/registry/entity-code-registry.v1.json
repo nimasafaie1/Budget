@@ -1,0 +1,173 @@
+{
+  "registry_schema_version": "1.0",
+  "registry_version": "1.0.0",
+  "normalization_policy": "NFC_TRIM_V1",
+  "code_policy": {
+    "global_uniqueness": true,
+    "institution_prefix": "INST_",
+    "field_prefix": "FIELD_",
+    "pattern": "^(INST|FIELD)_[A-Z0-9_]+$",
+    "reuse_deprecated_codes": false
+  },
+  "entities": [
+    {
+      "entity_id": "institution.kanoon",
+      "entity_type": "institution",
+      "code": null,
+      "canonical_name_fa": "قلم‌چی",
+      "status": "proposed",
+      "aliases": [],
+      "evidence": [
+        {
+          "evidence_id": "ev-inst-kanoon-p13",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-13-grade12-experimental.json",
+          "locator": "/exam/institution",
+          "observed_value": "قلم‌چی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        },
+        {
+          "evidence_id": "ev-inst-kanoon-p20-math",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-math.json",
+          "locator": "/exam/institution",
+          "observed_value": "قلم‌چی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        },
+        {
+          "evidence_id": "ev-inst-kanoon-p20-hum",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-humanities.json",
+          "locator": "/exam/institution",
+          "observed_value": "قلم‌چی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        },
+        {
+          "evidence_id": "ev-inst-kanoon-p20-exp",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-experimental.json",
+          "locator": "/exam/institution",
+          "observed_value": "قلم‌چی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        }
+      ],
+      "confidence": "medium",
+      "created_in_version": "1.0.0",
+      "approved_by": null,
+      "approved_at": null,
+      "deprecated_at": null,
+      "replacement_entity_id": null,
+      "notes": [
+        "نامزد هویت مؤسسه برگزارکننده، بر اساس چهار پایلوت ثبت‌شده؛ هنوز تصویب نشده است.",
+        "این شاهدها به JSONهای پایلوت متکی‌اند و جایگزین بررسی مستقل منبع رسمی مؤسسه نیستند."
+      ]
+    },
+    {
+      "entity_id": "field.experimental",
+      "entity_type": "field",
+      "code": null,
+      "canonical_name_fa": "تجربی",
+      "status": "proposed",
+      "aliases": [],
+      "evidence": [
+        {
+          "evidence_id": "ev-field-exp-p13",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-13-grade12-experimental.json",
+          "locator": "/exam/field",
+          "observed_value": "تجربی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        },
+        {
+          "evidence_id": "ev-field-exp-p20",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-experimental.json",
+          "locator": "/exam/field",
+          "observed_value": "تجربی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        }
+      ],
+      "confidence": "medium",
+      "created_in_version": "1.0.0",
+      "approved_by": null,
+      "approved_at": null,
+      "deprecated_at": null,
+      "replacement_entity_id": null,
+      "notes": [
+        "نامزد رشته تحصیلی؛ با درس‌ها یا گروه آزمایشی دیگری خلط نشده است.",
+        "هنوز تصویب نشده و code عمداً null است."
+      ]
+    },
+    {
+      "entity_id": "field.mathematics",
+      "entity_type": "field",
+      "code": null,
+      "canonical_name_fa": "ریاضی",
+      "status": "proposed",
+      "aliases": [],
+      "evidence": [
+        {
+          "evidence_id": "ev-field-math-p20",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-math.json",
+          "locator": "/exam/field",
+          "observed_value": "ریاضی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        }
+      ],
+      "confidence": "medium",
+      "created_in_version": "1.0.0",
+      "approved_by": null,
+      "approved_at": null,
+      "deprecated_at": null,
+      "replacement_entity_id": null,
+      "notes": [
+        "نامزد رشته تحصیلی؛ هنوز تصویب نشده و code عمداً null است."
+      ]
+    },
+    {
+      "entity_id": "field.humanities",
+      "entity_type": "field",
+      "code": null,
+      "canonical_name_fa": "انسانی",
+      "status": "proposed",
+      "aliases": [],
+      "evidence": [
+        {
+          "evidence_id": "ev-field-hum-p20",
+          "source_type": "pilot_json",
+          "source_ref": "research/konkurstudy/pilot/kanoon-1405-09-20-grade12-humanities.json",
+          "locator": "/exam/field",
+          "observed_value": "انسانی",
+          "observed_at": null,
+          "confidence": "medium",
+          "supports": "canonical_name"
+        }
+      ],
+      "confidence": "medium",
+      "created_in_version": "1.0.0",
+      "approved_by": null,
+      "approved_at": null,
+      "deprecated_at": null,
+      "replacement_entity_id": null,
+      "notes": [
+        "نامزد رشته تحصیلی؛ هنوز تصویب نشده و code عمداً null است."
+      ]
+    }
+  ],
+  "change_log": []
+}
