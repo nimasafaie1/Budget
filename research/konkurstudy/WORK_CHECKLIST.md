@@ -1,0 +1,131 @@
+# ChapAlma — KonkurStudy 1405–1406 collection
+
+## Project scope
+
+- Academic year: 1405–1406
+- Providers: قلم‌چی، ماز، خیلی‌سبز
+- Grades: دهم، یازدهم، دوازدهم
+- Fields: تجربی، ریاضی، انسانی
+- Excluded fields: هنر، زبان
+- Primary index: https://konkurstudy.ir/school/plan/exams
+- Collection is read-only. Do not modify the source website, original PDFs, operational bot, production database, VPS, or server.
+
+## Working rules
+
+1. Never infer missing exam metadata or syllabus details.
+2. Keep provider, grade, field, exam title/type, and subject as separate fields.
+3. Keep announced syllabus separate from actual question distribution.
+4. Every extracted record must include source URL, visible evidence, confidence, and verification status.
+5. Preserve the Persian date exactly as displayed. Add a Gregorian/ISO date only after independently validating conversion.
+6. Do not merge duplicate-looking exams until provider, grade, field, date, and exam identity have been compared.
+7. Record inaccessible, missing, ambiguous, or contradictory data explicitly.
+8. Work in this research branch. Do not merge to main without separate approval.
+
+## Checklist / stage ledger
+
+### Stage 0 — Scope and source audit
+- [x] Confirm target scope from project conversation.
+- [x] Open the public central index and verify that it describes the requested academic year, grades, fields, and providers.
+- [x] Confirm that the index separates upcoming exams from held exams.
+- [x] Create an isolated research branch.
+- [ ] Count all index entries by provider × grade × field and status; independently reconcile totals.
+- [ ] Build a complete URL inventory and flag index entries without detail links.
+- [ ] Audit the detail-page structure and identify optional/variable fields.
+- [ ] Approve the extraction schema through a documented test record.
+
+### Stage 1 — Pilot extraction
+- [ ] Select one clearly linked exam detail page.
+- [ ] Capture all subjects and all syllabus rows exactly as displayed.
+- [ ] Capture page-level metadata and any notes/options/mandatory-vs-optional distinctions.
+- [ ] Store URL, evidence excerpt, confidence, and verification status per record.
+- [ ] Independently reopen the page and compare every stored field with the source.
+- [ ] Record discrepancies and revise schema if needed.
+
+### Stage 2 — Grade 12 extraction
+- [ ] قلم‌چی — تجربی
+- [ ] قلم‌چی — ریاضی
+- [ ] قلم‌چی — انسانی
+- [ ] ماز — تجربی
+- [ ] ماز — ریاضی
+- [ ] ماز — انسانی
+- [ ] خیلی‌سبز — تجربی
+- [ ] خیلی‌سبز — ریاضی
+- [ ] خیلی‌سبز — انسانی
+
+### Stage 3 — Grade 11 extraction
+- [ ] All 9 provider × field combinations.
+
+### Stage 4 — Grade 10 extraction
+- [ ] All 9 provider × field combinations.
+
+### Stage 5 — Quality assurance
+- [ ] Reconcile extracted detail pages against the central URL inventory.
+- [ ] Check duplicate records and conflicting metadata.
+- [ ] Validate subject/topic/page/question-count values against source evidence.
+- [ ] Separate announced syllabus from actual exam-paper question distribution.
+- [ ] Report missing pages, unavailable details, and unresolved ambiguities.
+
+### Stage 6 — Export
+- [ ] Produce UTF-8 CSV.
+- [ ] Produce structured JSON.
+- [ ] Produce XLSX with separate index, exam, syllabus-row, and QA sheets.
+- [ ] Validate exports by re-reading them and comparing row counts and key fields.
+
+## Data schema (initial; subject to pilot validation)
+
+### Exam-level fields
+- exam_id
+- institution
+- grade
+- field
+- academic_year
+- exam_date_fa
+- exam_date_iso (nullable; only when validated)
+- exam_title
+- exam_type
+- exam_status_on_index
+- detail_url
+- source_index_url
+- source_evidence
+- confidence
+- verification_status
+- notes
+
+### Syllabus-row fields
+- syllabus_row_id
+- exam_id
+- subject
+- book_or_course
+- topic
+- subtopic
+- page_range
+- announced_question_count
+- syllabus_scope_type (e.g. mandatory, optional, alternative, mixed, unknown)
+- source_evidence
+- confidence
+- verification_status
+
+### Explicitly separate later evidence
+- actual_paper_question_count
+- actual_paper_source_url
+- actual_paper_evidence
+
+## Acceptance criteria
+
+A stage is complete only when:
+- every item in its inventory has a recorded outcome (extracted / no detail page / inaccessible / ambiguous);
+- every extracted field has a source URL and evidence;
+- a second source-page inspection has been completed for the stage;
+- row counts and exceptions are reported;
+- the stage report is committed to this research branch.
+
+## Stage 0 source audit notes (2026-12-08)
+
+The central index was opened successfully. Its heading/intro states that the collection covers قلم‌چی، ماز، خیلی‌سبز; grades 10–12; fields تجربی، ریاضی، انسانی; academic year 1405–1406. It presents separate upcoming-exam and held-exam lists. The page contains a mixture of linked and plain-text entries; plain-text entries must be tracked rather than assigned guessed detail URLs.
+
+Observed source:
+- https://konkurstudy.ir/school/plan/exams
+
+Current limitation:
+- The index has been inspected, but a reconciled complete inventory has not yet been produced.
+- No claim is made that all detail pages or all syllabus rows have been extracted.
