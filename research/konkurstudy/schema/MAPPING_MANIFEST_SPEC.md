@@ -1,7 +1,7 @@
 # مشخصات Mapping Manifest — Adapter v1
 
 وضعیت: مشخصات طراحی هم‌تراز‌شده S5.5-D؛ پیاده‌سازی نشده است.
-نسخه: 1.2-draft
+نسخه: 1.3-draft
 
 ## 1. هدف
 
@@ -75,7 +75,7 @@ Manifest باید برای هر ورودی مستقل تولید شود و هم�
 موارد نیازمند تصمیم انسانی:
 - item_id
 - source_json_pointer
-- category: missing_target/ambiguous_semantics/unapproved_code/section_assignment/evidence_kind/other
+- category: missing_target/ambiguous_semantics/unapproved_code/section_assignment/evidence_kind/expectation_policy/other
 - exact_source_value
 - impact: blocking/warning
 - question
@@ -254,11 +254,11 @@ Manifest باید یک آرایه الزامی با نام `design_provenance` �
 
 | document_id | path | version مبنا |
 |---|---|---|
-| `adapter_contract` | `research/konkurstudy/schema/ADAPTER_V1_CONTRACT.md` | `1.2-draft` |
+| `adapter_contract` | `research/konkurstudy/schema/ADAPTER_V1_CONTRACT.md` | `1.3-draft` |
 | `field_mapping_registry` | `research/konkurstudy/schema/FIELD_MAPPING_REGISTRY.md` | `1.1-draft` |
 | `section_mapping_rules` | `research/konkurstudy/schema/SECTION_MAPPING_RULES.md` | `1.1-draft` |
-| `mapping_manifest_spec` | `research/konkurstudy/schema/MAPPING_MANIFEST_SPEC.md` | `1.2-draft` |
-| `adapter_test_plan` | `research/konkurstudy/schema/ADAPTER_V1_TEST_PLAN.md` | `1.4-draft` |
+| `mapping_manifest_spec` | `research/konkurstudy/schema/MAPPING_MANIFEST_SPEC.md` | `1.3-draft` |
+| `adapter_test_plan` | `research/konkurstudy/schema/ADAPTER_V1_TEST_PLAN.md` | `1.5-draft` |
 | `observed_path_matrix` | `research/konkurstudy/schema/PILOT_V01_FIELD_COVERAGE_MATRIX.md` | `1.0.0` |
 | `expected_source_paths_matrix` | `research/konkurstudy/schema/PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` | `1.0.1` |
 | `target_schema` | `research/konkurstudy/schema/exam.schema.json` | مقدار `schema_version` داخل Schema؛ همراه `$id` |
@@ -301,3 +301,45 @@ enum نهایی `target_presence` برابر `present/null/omitted/not_generated
 ### 5. کنترل نهایی completion
 
 Dry Run فقط وقتی execution.status=completed می‌گیرد که Manifest و Conversion QA کامل تولید شده باشند، source hash قبل/بعد کنترل شده باشد و همه assertions فنی mode اجرا شده باشند. وجود blocker در محتوا readiness را blocked می‌کند، نه اینکه نتیجه اجرای فنی را بازنویسی کند.
+
+
+---
+
+## الحاقیه هنجاری S5.6-C — دسته‌بندی expectation policy و قرارداد unresolved (نسخه 1.3)
+
+این الحاقیه در هر تعارض بر متن قدیمی‌تر همین سند تقدم دارد.
+
+### 1. دسته‌بندی مجاز unresolved
+
+enum نهایی `unresolved_items[].category`:
+
+- `missing_target`
+- `ambiguous_semantics`
+- `unapproved_code`
+- `section_assignment`
+- `evidence_kind`
+- `expectation_policy`
+- `other`
+
+مقدار `expectation_policy` برای وضعیتی الزامی است که ماتریس Expected Source Paths برای یک مسیر غایب، `not_established` اعلام می‌کند. در این وضعیت:
+- مسیر غایب به `missing_expected_fields` تبدیل نمی‌شود.
+- `source_json_pointer` همان pointer مورد بررسی است.
+- `exact_source_value` وجود ندارد و نباید ساخته شود؛ فیلد در صورت استفاده باید صریحاً null باشد.
+- `impact=blocking` برای هر ادعای completeness الزامی است.
+- `question` باید تعیین کند چه سند معتبر یا تصمیم منبع‌محوری برای تعیین required/optional/not_applicable لازم است.
+- `evidence_ids` فقط شواهد واقعی مرتبط را فهرست می‌کند؛ آرایه خالی در نبود شاهد مجاز است.
+- `resolution_status=open` تا زمان وجود مرجع معتبر باقی می‌ماند.
+- `resolution_reference` تا زمان حل، null است.
+
+هیچ دسته unresolved دیگری نباید برای پوشاندن نبود سیاست expectation استفاده شود. مقدار category خارج از enum فوق، خطای ساختاری Manifest است.
+
+### 2. تمایز unresolved از missing mapping
+
+- `missing_expected_fields` فقط برای مسیر غایب با expectation status برابر `required` ساخته می‌شود.
+- `expectation_policy` unresolved برای مسیر غایب با status برابر `not_established` ساخته می‌شود و به‌هیچ‌وجه missing mapping تولید نمی‌کند.
+- مسیر غایب با status برابر `optional` یا `not_applicable` نه missing mapping می‌سازد و نه expectation_policy unresolved.
+- مسیر موجود با مقدار null همچنان source_inventory با `presence=present` است و missing محسوب نمی‌شود.
+
+### 3. نسخه و provenance
+
+نسخه جاری این سند `1.3-draft` است. رکورد self-provenance در `design_provenance` باید همین نسخه و Git Blob SHA واقعی همین فایل را از commit مبنای همان اجرا ثبت کند. نسخه‌های Contract و Test Plan در جدول provenance باید به‌ترتیب `1.3-draft` و `1.5-draft` باشند.
