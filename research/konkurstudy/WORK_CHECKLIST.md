@@ -170,3 +170,23 @@ Follow-up result: the official landing page is accessible, but the linked PDF it
 - [ ] Approve the schema for bulk extraction.
 
 Comparative pilot result: the second page is internally consistent (40 listed vs 40 announced), and its grade-12 section is explicitly optional. It is a future scheduled exam relative to 2026-12-08, so no actual-paper distribution is claimed. Page-range parsing remains medium confidence. Bulk extraction remains on hold pending further controlled validation.
+
+
+### Stage 2B — Controlled grade-12 mathematics pilot (Kanoon, 20 Azar 1405)
+- [x] Select the grade-12 mathematics detail page from the central index.
+- [x] Open the detail page twice independently (index link and direct URL).
+- [x] Extract exam-level metadata and keep mandatory grade 10/11 separate from optional grade 12.
+- [x] Extract all five grade-12 syllabus rows.
+- [x] Reconcile the five row counts (50) with the announced optional grade-12 count (50).
+- [x] Record page-level evidence, confidence, and future-exam status.
+- [x] Store JSON and report in the research branch.
+- [ ] Inspect the official program PDF.
+- [ ] After the scheduled exam, compare with the actual paper if available and permitted.
+- [ ] Resolve the 13 Azar experimental pilot discrepancy (80 vs 90).
+- [ ] Approve the schema for bulk extraction.
+
+Controlled pilot result: the 20 Azar 1405 grade-12 mathematics page is internally consistent (50 listed vs 50 announced optional). It lists حسابان ۲، هندسه ۳، ریاضیات گسسته، فیزیک ۳، شیمی ۳. Grade 10/11 are separately described as 90 mandatory questions. Page-range parsing remains medium confidence because page endpoints and question counts are concatenated in extracted text. This sample does not resolve the 13 Azar experimental discrepancy and does not authorize bulk extraction.
+
+Artifacts:
+- `research/konkurstudy/pilot/kanoon-1405-09-20-grade12-math.json`
+- `research/konkurstudy/reports/STAGE_2B_KANOON_GRADE12_MATH_PILOT.md`
