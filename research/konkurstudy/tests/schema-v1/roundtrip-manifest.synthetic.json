@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.1.0",
+  "source_file": {
+    "path": "synthetic-input/legacy-pilot-sample.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sha256_note": "SENTINEL ONLY — this is not the hash of a real file."
+  },
+  "adapter_version": "synthetic-only-0.0.1",
+  "target_schema_id": "urn:chapalma:schemas:exam-v1",
+  "registry_version": "synthetic-registry-0.0.1",
+  "entries": [
+    {
+      "source_json_pointer": "/syllabus_rows/0/page_range",
+      "source_value": "صفحات ۶۰ تا ۸۰",
+      "target_json_pointer": "/syllabus_rows/0/page_range_source_text",
+      "target_value": "صفحات ۶۰ تا ۸۰",
+      "mapping_rule_id": "copy-page-range-source-text-v1",
+      "mapping_status": "copied",
+      "reason": "Synthetic example: preserve the original Persian source wording exactly.",
+      "evidence_id": "ev-synthetic-detail"
+    },
+    {
+      "source_json_pointer": "/exam/exam_date_iso",
+      "source_value": null,
+      "target_json_pointer": "/exam/exam_date_iso",
+      "target_value": null,
+      "mapping_rule_id": "copy-null-date-v1",
+      "mapping_status": "copied",
+      "reason": "The source value is explicitly null; it must not be inferred or replaced.",
+      "evidence_id": "ev-synthetic-detail"
+    },
+    {
+      "source_json_pointer": "/syllabus_rows/1/subtopic",
+      "source_value": "عنوان مبحث نامشخص در منبع",
+      "target_json_pointer": "/syllabus_rows/1/subtopic",
+      "target_value": null,
+      "mapping_rule_id": "preserve-ambiguous-subtopic-v1",
+      "mapping_status": "ambiguous",
+      "reason": "Synthetic example: the source text is retained in the manifest while the target remains null pending human review.",
+      "evidence_id": "ev-synthetic-detail"
+    }
+  ]
+}
