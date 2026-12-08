@@ -93,14 +93,14 @@ def validate_registry(document: Any) -> list[str]:
             entity_by_id[entity_id] = entity
 
         kind = entity.get("entity_type")
-        if kind not in PREFIX:
+        if not isinstance(kind, str) or kind not in PREFIX:
             errors.append(f"{where} entity_type invalid")
         status = entity.get("status")
-        if status not in STATUSES:
+        if not isinstance(status, str) or status not in STATUSES:
             errors.append(f"{where} status invalid")
         if not _is_nonempty_string(entity.get("canonical_name_fa")):
             errors.append(f"{where} canonical_name_fa invalid")
-        if entity.get("confidence") not in CONFIDENCE:
+        if not isinstance(entity.get("confidence"), str) or entity.get("confidence") not in CONFIDENCE:
             errors.append(f"{where} confidence invalid")
         if not _is_nonempty_string(entity.get("created_in_version")):
             errors.append(f"{where} created_in_version invalid")
@@ -136,16 +136,17 @@ def validate_registry(document: Any) -> list[str]:
         if code is not None:
             if not _is_nonempty_string(code) or not CODE_RE.fullmatch(code):
                 errors.append(f"{where} code format invalid")
-            elif kind in PREFIX and not code.startswith(PREFIX[kind]):
-                errors.append(f"{where} code prefix mismatch")
-            if code in codes:
-                errors.append(f"duplicate global code: {code}")
-            codes.add(code)
+            else:
+                if kind in PREFIX and not code.startswith(PREFIX[kind]):
+                    errors.append(f"{where} code prefix mismatch")
+                if code in codes:
+                    errors.append(f"duplicate global code: {code}")
+                codes.add(code)
 
         canonical = entity.get("canonical_name_fa")
         if _is_nonempty_string(canonical):
             key = normalize(canonical)
-            if key in names and names[key] != entity_id:
+            if key in names:
                 errors.append(f"canonical/alias collision: {key}")
             names[key] = entity_id
 
@@ -172,12 +173,16 @@ def validate_registry(document: Any) -> list[str]:
             for key in ("source_type", "source_ref", "locator", "observed_value"):
                 if not _is_nonempty_string(item.get(key)):
                     errors.append(f"{ewhere} {key} invalid")
-            if item.get("confidence") not in CONFIDENCE:
+            if not isinstance(item.get("confidence"), str) or item.get("confidence") not in CONFIDENCE:
                 errors.append(f"{ewhere} confidence invalid")
-            if item.get("supports") not in {"canonical_name", "alias"}:
+            if not isinstance(item.get("supports"), str) or item.get("supports") not in {"canonical_name", "alias"}:
                 errors.append(f"{ewhere} supports invalid")
-        if not any(item.get("supports") == "canonical_name" for item in local_evidence.values()):
+        canonical_evidence = [item for item in local_evidence.values() if item.get("supports") == "canonical_name"]
+        if not canonical_evidence:
             errors.append(f"{where} canonical name lacks evidence")
+        elif _is_nonempty_string(canonical):
+            if not any(normalize(item.get("observed_value", "")) == normalize(canonical) for item in canonical_evidence):
+                errors.append(f"{where} canonical evidence value mismatch")
 
         aliases = entity.get("aliases")
         if not isinstance(aliases, list):
@@ -195,10 +200,10 @@ def validate_registry(document: Any) -> list[str]:
                 continue
             if not isinstance(refs, list) or not refs:
                 errors.append(f"{awhere} evidence_ids must be non-empty")
-            elif any(ref not in local_evidence or local_evidence[ref].get("supports") != "alias" for ref in refs):
+            elif any(not isinstance(ref, str) or ref not in local_evidence or local_evidence[ref].get("supports") != "alias" or normalize(local_evidence[ref].get("observed_value", "")) != normalize(value) for ref in refs):
                 errors.append(f"{awhere} evidence reference invalid")
             key = normalize(value)
-            if key in names and names[key] != entity_id:
+            if key in names:
                 errors.append(f"canonical/alias collision: {key}")
             names[key] = entity_id
 
@@ -208,7 +213,7 @@ def validate_registry(document: Any) -> list[str]:
             continue
         replacement = entity.get("replacement_entity_id")
         if replacement is not None:
-            target = entity_by_id.get(replacement)
+            target = entity_by_id.get(replacement) if isinstance(replacement, str) else None
             if target is None:
                 errors.append(f"entities[{index}] replacement_entity_id missing")
             elif target.get("entity_type") != entity.get("entity_type"):
@@ -227,7 +232,8 @@ def validate_registry(document: Any) -> list[str]:
             required = {"change_id", "registry_version", "changed_at", "approved_by", "reason", "entity_ids"}
             if set(entry) != required:
                 errors.append(f"change_log[{index}] keys mismatch")
-            if any(entity_id not in entity_ids for entity_id in entry.get("entity_ids", [])):
+            referenced_ids = entry.get("entity_ids", [])
+            if not isinstance(referenced_ids, list) or any(not isinstance(entity_id, str) or entity_id not in entity_ids for entity_id in referenced_ids):
                 errors.append(f"change_log[{index}] references unknown entity")
     return errors
 
@@ -237,7 +243,7 @@ def resolve_entity(
 ) -> dict[str, Any]:
     """Resolve exact canonical/alias only; every non-resolved result is blocking."""
     base = {"source_value": source_value, "registry_version": document.get("registry_version")}
-    if entity_type not in PREFIX:
+    if not isinstance(entity_type, str) or entity_type not in PREFIX:
         return {**base, "status": "invalid_entity_type", "blocking": True}
     if not isinstance(source_value, str) or not source_value.strip():
         return {**base, "status": "invalid_source_value", "blocking": True}
