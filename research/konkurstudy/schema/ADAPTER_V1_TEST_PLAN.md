@@ -1,7 +1,7 @@
 # برنامه آزمون اختصاصی Adapter v1 — S5.3
 
 وضعیت: طراحی و مستندسازی؛ Adapter در این مرحله پیاده‌سازی یا اجرا نمی‌شود.
-نسخه: 1.4-draft
+نسخه: 1.5-draft
 مبنای اصلاح: ممیزی مستقل S5.3-A؛ موارد S53-A01 تا S53-A05
 دامنه: چهار پایلوت قلم‌چی Pilot v0.1 در شاخه پژوهشی.
 
@@ -21,10 +21,10 @@
 ## 2. مرجع و اصول
 
 اسناد مرجع:
-- `ADAPTER_V1_CONTRACT.md`
+- `ADAPTER_V1_CONTRACT.md` (نسخه مرجع S5.6-C: `1.3-draft`)
 - `FIELD_MAPPING_REGISTRY.md`
 - `SECTION_MAPPING_RULES.md`
-- `MAPPING_MANIFEST_SPEC.md`
+- `MAPPING_MANIFEST_SPEC.md` (نسخه مرجع S5.6-C: `1.3-draft`)
 - `exam.schema.json`
 - `research/konkurstudy/schema/SCHEMA_V1_TEST_PLAN.md`
 
@@ -385,3 +385,54 @@ C-23 تا C-47 به آزمون‌های مشترک افزوده شدند؛ تع�
 ### نسخه‌های سند در اجرای آزمون
 
 Test Report باید نسخه و Blob SHA تمام اسناد فهرست‌شده در الحاقیه S5.5-D قرارداد Adapter را ثبت کند. تغییر هرکدام بین دو اجرا، اجرای تکرارپذیری را نامعتبر می‌کند مگر نسخه‌ها صریحاً ثابت شده باشند.
+
+
+---
+
+## الحاقیه هنجاری S5.6-C — دامنه modeها، محیط و staging (نسخه 1.5)
+
+این الحاقیه در هر تعارض بر معیارهای قدیمی‌تر همین Test Plan تقدم دارد.
+
+### 1. دامنه آزمون‌های C-05، C-10، C-15، C-16 و C-17
+
+| شناسه | در `mapping_dry_run` | در `schema_valid_conversion` |
+|---|---|---|
+| C-05 | حفظ نوع و مقدار null در منبع، Inventory و Manifest؛ بدون نیاز به target | همان کنترل، به‌علاوه تطبیق مقدار مقصد با Rule |
+| C-10 | ردیابی هر node موجود به mapping_id و Rule ID؛ چون مقصد تولید نمی‌شود، target trace برابر not_applicable است | هر node مقصد تولیدشده باید به mapping_id و Rule ID ردیابی شود |
+| C-15 | بررسی شود که منبع داده توزیع واقعی تولید نکرده و Dry Run نیز مقصدی برای آن نمی‌سازد؛ مقدار target اعتبارسنجی نمی‌شود | آرایه actual_paper_distribution مقصد باید فقط بر اساس شاهد دفترچه واقعی پر شود؛ برای چهار پایلوت فعلی خالی بماند |
+| C-16 | اعتبارسنجی ساختاری Manifest، Conversion QA و Test Report؛ اعتبار Schema مقصد دقیقاً not_applicable | JSON مقصد با Draft 2020-12 و FormatChecker فعال اعتبارسنجی شود |
+| C-17 | Semantic QA منبع/نگاشت، Inventory، unresolvedها و روابط موجود در Manifest اجرا شود؛ Semantic QA مقصد not_applicable | Semantic QA مقصد و ارجاع‌های مقصد پس از تولید JSON واقعاً اجرا شود |
+
+`target_schema_valid` و `target_semantic_valid` در Dry Run دقیقاً `not_applicable` باقی می‌مانند. این مقدار نباید PASS تلقی شود. اجرای Semantic QA روی خود Manifest و داده مبدأ همچنان الزامی است و وضعیت آن باید در فیلدهای مستقل Conversion QA گزارش شود.
+
+### 2. آزمون‌های تکمیلی مشترک C-58 تا C-63
+
+| شناسه | سناریو | معیار PASS |
+|---|---|---|
+| C-58 | اعتبار enum دسته‌بندی unresolved | تمام categoryها عضو enum نسخه 1.3 Manifest Spec باشند؛ `expectation_policy` پذیرفته و category ناشناخته رد شود |
+| C-59 | جداسازی دامنه modeها | C-05/C-10/C-15/C-16/C-17 مطابق جدول بخش 1 اجرا شوند؛ Dry Run هیچ اعتبار Schema/Semantic مقصد را PASS گزارش نکند |
+| C-60 | staging خارج از مخزن و منابع اصلی | مسیر اجرای جدید در ریشه staging مصوب باشد؛ فایل‌های ورودی فقط‌خواندنی؛ هیچ نوشتن خارج از staging انجام نشود |
+| C-61 | preflight محیط Python | Python دقیقاً 3.11.9 و چهار بسته با نسخه‌های pin شده import شوند؛ هر اختلاف بدون نصب/تغییر خودکار، preflight را blocked کند |
+| C-62 | نسخه‌های هم‌تراز provenance | Contract=1.3-draft، Manifest Spec=1.3-draft و Test Plan=1.5-draft؛ نسخه و Blob SHA تمام ده مرجع از یک commit مبنا ثبت و تطبیق شوند |
+| C-63 | عدم overwrite و عدم reuse staging | اگر مسیر conversion_id از قبل وجود دارد، اجرا پیش از نوشتن متوقف شود؛ هیچ فایل قبلی حذف یا بازنویسی نشود |
+
+### 3. مسیر staging و محیط مرجع
+
+- مسیر واحد: `%TEMP%\\chapalma-adapter-v1-staging\\<exam_id>\\<conversion_id>\\`.
+- هر اجرا پوشه تازه و غیرموجود دارد؛ reuse، overwrite و پاک‌سازی پوشه قبلی ممنوع است.
+- فقط Manifest، Conversion QA، Test Report و logهای همان اجرا در پوشه staging مجازند؛ JSON مقصد در Dry Run ممنوع است.
+- Python مرجع `3.11.9` است.
+- Adapter runtime فقط از Standard Library استفاده می‌کند.
+- وابستگی‌های تست دقیقاً مطابق `research/konkurstudy/tests/schema-v1/requirements-test.txt` هستند: jsonschema 4.26.0، pytest 9.2.0، rfc3987 1.3.8 و rfc3339-validator 0.1.4.
+- نصب خودکار، ارتقا، fallback به interpreter دیگر یا تغییر venv ممنوع است؛ اختلاف نسخه preflight را blocked می‌کند.
+
+### 4. به‌روزرسانی Gateها
+
+- Gate A برای mapping_dry_run باید انطباق نسخه‌ها، ده مرجع provenance، preflight محیط، staging تازه و اجرای آزمون‌های مرتبط را بررسی کند. تصویب Registry برای اجرای فنی Dry Run لازم نیست؛ همچنان blocker مربوط به readiness باقی می‌ماند.
+- Gate B برای mapping_dry_run شامل C-01 تا C-63، تمام 31 آزمون اختصاصی چهار پایلوت و 12 Mutation است؛ آزمون‌های مقصدی فقط در mode تبدیل نهایی قابل PASS هستند و در Dry Run باید not_applicable گزارش شوند.
+- Gate B برای schema_valid_conversion علاوه بر موارد مشترک، اعتبار Schema و Semantic مقصد را واقعاً اجرا می‌کند.
+- Gate C و پذیرش مستقل همچنان جداگانه‌اند؛ عبور Gate B مجوز پذیرش یا استخراج انبوه نیست.
+
+### 5. مرز مجوز
+
+این الحاقیه فقط Test Plan را تکمیل می‌کند. اجرای تست‌ها، ساخت محیط، نصب بسته، نوشتن Adapter یا اجرای mapping_dry_run همچنان نیازمند تأیید صریح جداگانه کاربر است.
