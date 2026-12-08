@@ -210,7 +210,7 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 ### Gate A — اجازه شروع اجرای آزمایشی
 - تأیید جداگانه کاربر برای پیاده‌سازی/اجرای Adapter.
 - تثبیت نسخه دقیق Schema، Registry، Contract، Manifest Spec و این Test Plan.
-- تصویب رجیستری کد institution/field برای schema_valid_conversion؛ در غیر این صورت فقط mapping_dry_run با وضعیت blocked قابل بررسی است.
+- تصویب رجیستری کد institution/field برای schema_valid_conversion؛ در غیر این صورت mapping_dry_run همچنان می‌تواند از نظر فنی اجرا و تکمیل شود، اما conversion_readiness=blocked و acceptance_status=not_assessed باقی می‌ماند.
 - تعیین رفتار dry-run در حضور unresolvedهای blocking.
 - آماده بودن محیط مجزا و staging خارج از منابع اصلی.
 
