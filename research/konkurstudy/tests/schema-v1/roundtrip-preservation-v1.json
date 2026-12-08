@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "exam": {
+    "exam_id": "synthetic-roundtrip-grade11-chemistry",
+    "institution": {
+      "code": "synthetic-provider",
+      "name": "مؤسسهٔ کاملاً آزمایشی"
+    },
+    "grade": 11,
+    "field": {
+      "code": "synthetic-experimental",
+      "name": "تجربی"
+    },
+    "academic_year": "1405-1406",
+    "exam_date_fa": "جمعه ۲۰ آذر ۱۴۰۵",
+    "exam_date_iso": null,
+    "exam_title": "نمونهٔ مصنوعی برای آزمون حفظ اطلاعات",
+    "exam_type": null,
+    "exam_theme": null,
+    "detail_url": "https://example.invalid/synthetic/exam",
+    "source_index_url": null,
+    "evidence_ids": [
+      "ev-synthetic-detail"
+    ],
+    "confidence": "unknown",
+    "confidence_reason": "این سند کاملاً مصنوعی است؛ هیچ ادعایی درباره آزمون واقعی ندارد.",
+    "verification_status": "not_checked"
+  },
+  "exam_sections": [
+    {
+      "section_id": "sec-synthetic-grade11",
+      "grades": [
+        11
+      ],
+      "announced_question_count": null,
+      "duration_minutes": null,
+      "participation_requirement": "unknown",
+      "selection_rule": "unknown",
+      "source_evidence_ids": [
+        "ev-synthetic-detail"
+      ]
+    }
+  ],
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "row-synthetic-chemistry-ch3",
+      "section_id": "sec-synthetic-grade11",
+      "subject": "شیمی",
+      "book_or_course": "شیمی ۲",
+      "topic": "فصل سوم",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 60,
+          "end": 80
+        },
+        {
+          "start": 82,
+          "end": 85
+        }
+      ],
+      "page_range_source_text": "صفحات ۶۰ تا ۸۰ و ۸۲ تا ۸۵",
+      "announced_question_count": null,
+      "scope_type": "unknown",
+      "evidence_ids": [
+        "ev-synthetic-detail"
+      ],
+      "confidence": "unknown",
+      "confidence_reason": "محدوده صفحات و مبحث فقط برای آزمایش حفظ رشته‌ها و اعداد درج شده‌اند."
+    },
+    {
+      "syllabus_row_id": "row-synthetic-chemistry-extra",
+      "section_id": "sec-synthetic-grade11",
+      "subject": "شیمی",
+      "book_or_course": null,
+      "topic": "عنوان آزمایشی دوم",
+      "subtopic": "زیرمبحث آزمایشی با فاصلهٔ پایانی ",
+      "page_ranges": [],
+      "page_range_source_text": null,
+      "announced_question_count": null,
+      "scope_type": "unknown",
+      "evidence_ids": [
+        "ev-synthetic-detail"
+      ],
+      "confidence": "unknown",
+      "confidence_reason": "این ردیف برای آزمودن حفظ null، آرایهٔ خالی و فاصلهٔ انتهایی رشته است."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-synthetic-detail",
+      "source_type": "detail_page",
+      "source_url": "https://example.invalid/synthetic/exam",
+      "locator": "بخش بودجه‌بندی؛ ردیف مصنوعی شیمی",
+      "raw_text": "«شیمی ۲ — فصل سوم — صفحات ۶۰ تا ۸۰؛ تعداد سؤال اعلام نشده.»\nیادداشت آزمایشی: فاصله‌ها، نیم‌فاصله‌ها و نشانه‌گذاری باید عیناً حفظ شوند.",
+      "extraction_method": null,
+      "observed_at": null
+    }
+  ],
+  "actual_paper_distribution": [],
+  "qa": {
+    "structural_status": "not_checked",
+    "referential_status": "not_checked",
+    "count_status": "incomplete",
+    "actual_distribution_status": "not_available",
+    "issues": [
+      "Fixture مصنوعی است و نباید به‌عنوان آزمون واقعی وارد آرشیو شود.",
+      "تعداد سؤال اعلامی عمداً نامشخص است؛ null نباید به صفر تبدیل شود."
+    ]
+  }
+}
