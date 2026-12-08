@@ -190,3 +190,23 @@ Controlled pilot result: the 20 Azar 1405 grade-12 mathematics page is internall
 Artifacts:
 - `research/konkurstudy/pilot/kanoon-1405-09-20-grade12-math.json`
 - `research/konkurstudy/reports/STAGE_2B_KANOON_GRADE12_MATH_PILOT.md`
+
+
+### Stage 2C — Controlled grade-12 humanities pilot (Kanoon, 20 Azar 1405)
+- [x] Select the grade-12 humanities detail page from the central index.
+- [x] Open the detail page twice independently (index link and direct URL).
+- [x] Extract exam-level metadata, including 150 mandatory questions and 40 optional grade-12 questions.
+- [x] Extract all seven grade-12 syllabus rows.
+- [x] Preserve per-subject question counts as null because the source page does not provide an allocation.
+- [x] Keep grade 10, grade 11, and the separate "پایه" section distinct from grade 12.
+- [x] Store JSON and report in the research branch.
+- [ ] Inspect the official program PDF.
+- [ ] After the scheduled exam, compare with the actual paper if available and permitted.
+- [ ] Resolve the 13 Azar experimental pilot discrepancy (80 vs 90).
+- [ ] Approve the schema for bulk extraction.
+
+Controlled pilot result: seven grade-12 humanities rows were captured. The page announces 40 optional grade-12 questions overall but does not state question counts per subject; these remain null and no allocation is inferred. The separate "پایه" section is not merged into grade 12. This demonstrates explicit handling of missing row-level values but does not resolve the 13 Azar discrepancy or authorize bulk extraction.
+
+Artifacts:
+- `research/konkurstudy/pilot/kanoon-1405-09-20-grade12-humanities.json`
+- `research/konkurstudy/reports/STAGE_2C_KANOON_GRADE12_HUMANITIES_PILOT.md`
