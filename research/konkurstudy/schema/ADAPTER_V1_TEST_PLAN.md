@@ -301,14 +301,14 @@ S5.3 صرفاً برنامه آزمون را مستند می‌کند:
 
 ### 3. بردارهای آزمون شناسه
 
-برای تمام generated IDها الگوریتم یکسان است:
+برای generated evidence IDها الگوریتم پایه زیر است؛ section ID از ورودی canonical اختصاصی بخش 5 استفاده می‌کند:
 `canonical_input = ["chapalma-adapter-id-v1", entity_type, exam_id, source_json_pointer]`
 
 - JSON serialization: UTF-8، compact، بدون BOM، ensure_ascii=false، Unicode NFC برای رشته‌ها.
 - hash: SHA-256.
 - قالب: `<prefix>_<64 lowercase hex>`؛ prefix برای evidence برابر `ev1` و برای section برابر `sec1`.
 - collision check باید علاوه بر یکتایی hash، canonical input ذخیره‌شده برای هر ID را مقایسه کند.
-- evidence pointer به هر عضو مستقل آرایه source_evidence اشاره می‌کند؛ pointer propertyهای فرزند همان evidence ID را به‌عنوان یک شاهد جدید تولید نمی‌کند.
+- evidence pointer به node حامل شاهد اشاره می‌کند: عضو object در آرایه `/exam/source_evidence` یا رشته `/syllabus_rows/*/source_evidence`. pointer propertyهای فرزند object همان evidence ID را به‌عنوان شاهد جدید تولید نمی‌کند.
 - section input از anchor pointer/role مطابق Section Mapping Rules ساخته می‌شود؛ قاعده section نسبت به فرمول عمومی entity_type precedence دارد.
 
 ### 4. وضعیت آزمون‌ها
