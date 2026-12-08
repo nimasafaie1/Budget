@@ -36,19 +36,19 @@
 | `/exam/field` | 4 | `EXAM-FIELD-RESOLVE-001` |
 | `/exam/general_booklet_optional` | 2 | `EXAM-UNMAPPED-001` |
 | `/exam/grade` | 4 | `EXAM-GRADE-EXACT-001` |
-| `/exam/grade10_11_duration_minutes` | 3 | `EXAM-UNMAPPED-001` |
-| `/exam/grade10_11_mandatory` | 1 | `EXAM-UNMAPPED-001` |
-| `/exam/grade10_11_question_count_announced` | 3 | `EXAM-UNMAPPED-001` |
-| `/exam/grade10_11_scope_note` | 3 | `EXAM-UNMAPPED-001` |
-| `/exam/grade12_duration_minutes` | 4 | `EXAM-UNMAPPED-001` |
-| `/exam/grade12_question_count_announced` | 4 | `EXAM-UNMAPPED-001` |
-| `/exam/grade12_question_count_optional` | 3 | `EXAM-UNMAPPED-001` |
+| `/exam/grade10_11_duration_minutes` | 3 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade10_11_mandatory` | 1 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade10_11_question_count_announced` | 3 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade10_11_scope_note` | 3 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade12_duration_minutes` | 4 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade12_question_count_announced` | 4 | `EXAM-SECTION-ATTRIBUTES-001` |
+| `/exam/grade12_question_count_optional` | 3 | `EXAM-SECTION-ATTRIBUTES-001` |
 | `/exam/institution` | 4 | `EXAM-INSTITUTION-RESOLVE-001` |
 | `/exam/notes` | 4 | `EXAM-UNMAPPED-001` |
 | `/exam/notes/*` | 4 | `EXAM-UNMAPPED-001` |
-| `/exam/optional_grade10_11_section_present` | 2 | `EXAM-UNMAPPED-001` |
+| `/exam/optional_grade10_11_section_present` | 2 | `EXAM-SECTION-ATTRIBUTES-001` |
 | `/exam/source_claimed_origin` | 4 | `EXAM-UNMAPPED-001` |
-| `/exam/source_evidence` | 4 | `EXAM-UNMAPPED-001` |
+| `/exam/source_evidence` | 4 | `GENERIC-STRUCTURAL-001` |
 | `/exam/source_evidence/*` | 4 | `EVIDENCE-EXPAND-001` |
 | `/exam/source_evidence/*/lines` | 4 | `EVIDENCE-PROPERTY-001` |
 | `/exam/source_evidence/*/text` | 4 | `EVIDENCE-PROPERTY-001` |
@@ -107,7 +107,7 @@
 - تمام مسیرهای موجود با traversal RFC 6901 و pointerهای یکتا محاسبه شده‌اند.
 - هر الگوی مسیر مشاهده‌شده دارای Rule ID است.
 - مسیرهای واقعی با index آرایه در Manifest حفظ می‌شوند؛ این ماتریس فقط الگو را برای خلاصه‌سازی نشان می‌دهد.
-- هر Rule ID باید در `FIELD_MAPPING_REGISTRY.md` تعریف شده باشد.
+- هر Rule ID باید در `FIELD_MAPPING_REGISTRY.md` تعریف شده باشد؛ این شرط با الحاقیه S5.5-B کنترل می‌شود.
 - تغییر ساختار هر پایلوت مستلزم بازتولید ماتریس و تغییر نسخه آن است.
 
 ## محدودیت
