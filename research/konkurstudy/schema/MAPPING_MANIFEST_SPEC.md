@@ -343,3 +343,23 @@ enum نهایی `unresolved_items[].category`:
 ### 3. نسخه و provenance
 
 نسخه جاری این سند `1.3-draft` است. رکورد self-provenance در `design_provenance` باید همین نسخه و Git Blob SHA واقعی همین فایل را از commit مبنای همان اجرا ثبت کند. نسخه‌های Contract و Test Plan در جدول provenance باید به‌ترتیب `1.3-draft` و `1.5-draft` باشند.
+
+
+### 4. وضعیت‌های مستقل اعتبار Manifest و نگاشت در Conversion QA
+
+برای جلوگیری از اشتباه گرفتن اعتبار Manifest با اعتبار JSON مقصد، Conversion QA باید فیلدهای مستقل زیر را داشته باشد:
+
+- `manifest_structural_valid`: نتیجه بررسی ساختار Conversion QA و Mapping Manifest بر اساس قرارداد نسخه‌دار؛ مقدار `pass` یا `fail`.
+- `source_mapping_semantic_valid`: نتیجه Semantic QA روی داده مبدأ، قواعد نگاشت، پوشش Inventory، وضعیت expected paths و unresolvedها؛ مقدار `pass` یا `fail`. وجود blocker محتوایی لزوماً خطای معنایی نیست، مشروط بر اینکه بدون حدس و با impact درست ثبت شده باشد.
+- `manifest_reference_integrity_valid`: نتیجه کنترل ارجاعات mapping_id، evidence_id، section_id، Rule ID و provenance؛ مقدار `pass` یا `fail`.
+- `target_schema_valid`: فقط `pass/fail/not_applicable`.
+- `target_semantic_valid`: فقط `pass/fail/not_applicable`.
+
+در `mapping_dry_run` سه فیلد اول واقعاً آزموده می‌شوند و باید pass/fail واقعی داشته باشند؛ دو فیلد target دقیقاً `not_applicable` هستند. در `schema_valid_conversion` نیز سه کنترل Manifest/مبدأ اجرا می‌شوند و دو کنترل target فقط پس از تولید مقصد و اجرای واقعی validator مقدار pass/fail می‌گیرند.
+
+فقدان هرکدام از این فیلدها در Conversion QA خطای ساختاری است. نام این فیلدها در Test Report و Test Plan باید دقیقاً یکسان باشد.
+
+### 5. تقدم مسیر staging
+
+هر عبارت قدیمی این سند که تعیین مسیر staging را به S5.3 موکول می‌کند، با مسیر یکتای مصوب در الحاقیه S5.6-C قرارداد Adapter جایگزین شده است:
+`%TEMP%\\chapalma-adapter-v1-staging\\<exam_id>\\<conversion_id>\\`.
