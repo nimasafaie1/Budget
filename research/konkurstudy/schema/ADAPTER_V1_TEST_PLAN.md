@@ -215,7 +215,7 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 - آماده بودن محیط مجزا و staging خارج از منابع اصلی.
 
 ### Gate B — PASS فنی
-- C-01 تا C-22 و تمام آزمون‌های اختصاصی و Mutation طبق انتظار اجرا شوند.
+- C-01 تا C-55، تمام آزمون‌های اختصاصی چهار پایلوت و تمام Mutationهای مصوب طبق انتظار اجرا شوند.
 - در mapping_dry_run، کیفیت فنی Inventory/Mapping/Manifest/QA می‌تواند PASS شود؛ target_schema_valid و target_semantic_valid باید not_applicable باشند. اگر بسته خروجی کامل و اجرای mode تمام شده باشد execution.status=completed است؛ conversion_readiness در صورت وجود blocker برابر blocked می‌ماند.
 - در schema_valid_conversion، اعتبار Schema و Semantic QA باید واقعاً اجرا و PASS شوند.
 - هش هیچ مبدأیی تغییر نکند.
