@@ -1,7 +1,8 @@
 # برنامه آزمون اختصاصی Adapter v1 — S5.3
 
 وضعیت: طراحی و مستندسازی؛ Adapter در این مرحله پیاده‌سازی یا اجرا نمی‌شود.
-نسخه: 1.0-draft
+نسخه: 1.1-draft
+مبنای اصلاح: ممیزی مستقل S5.3-A؛ موارد S53-A01 تا S53-A05
 دامنه: چهار پایلوت قلم‌چی Pilot v0.1 در شاخه پژوهشی.
 
 ## 1. هدف و حدود
@@ -25,7 +26,7 @@
 - `SECTION_MAPPING_RULES.md`
 - `MAPPING_MANIFEST_SPEC.md`
 - `exam.schema.json`
-- `research/konkurstudy/tests/schema-v1/SCHEMA_V1_TEST_PLAN.md`
+- `research/konkurstudy/schema/SCHEMA_V1_TEST_PLAN.md`
 
 اصول الزام‌آور:
 1. منبع حقیقت، JSON دقیق پایلوت و قراردادهای مصوب است؛ حدس از روی نام فیلد ممنوع.
@@ -84,17 +85,22 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 | C-21 | Isolation | بررسی فایل‌های تغییرکرده و مسیرها | فقط خروجی‌های مورد انتظار در staging؛ منابع اصلی بدون تغییر |
 | C-22 | QA reproducibility | بازسازی شمارش‌ها از inventory/mappings | همه اعداد QA با داده خام برابر باشند |
 
-### 5.1 سیاست Inventory
+### 5.1 سیاست Inventory (تصمیم تثبیت‌شده برای اجرای آینده)
 
-پیش از پیاده‌سازی، traversal باید نسخه‌دار و قطعی شود:
-- هر کلید شیء و عضو آرایه با JSON Pointer مطابق RFC 6901 آدرس‌پذیر باشد.
-- scalarها، null و containerهای خالی حتماً ثبت شوند.
-- سیاست ثبت containerهای غیرخالی و فرزندان ثابت باشد؛ pointer دوبار شمرده نشود.
-- escape کاراکترهای `~` و `/` مطابق JSON Pointer باشد.
-- مسیرهای missing مورد انتظار صریحاً با presence=missing ثبت شوند، نه اینکه با node موجود اشتباه شوند.
-- تعریف شمارش source_field_count و inventory_count مستند و قابل بازتولید باشد.
+برای رفع ابهام شمارش، قاعده traversal در این برنامه چنین تثبیت می‌شود:
+- هر مقدار JSON موجود، از جمله object و array و تمام فرزندان آن‌ها، دقیقاً یک inventory entry با JSON Pointer یکتا دارد.
+- ریشه سند با pointer خالی `""` ثبت می‌شود.
+- کلیدهای object و indexهای array مطابق RFC 6901 ساخته می‌شوند؛ escape `~` و `/` الزامی است.
+- scalarها، null و containerهای خالی نیز entry مستقل دارند.
+- یک pointer موجود فقط یک بار در source_inventory می‌آید؛ ثبت container و فرزندان، pointerهای متفاوت است و دوباره‌شماری محسوب نمی‌شود.
+- مسیرهای مورد انتظار ولی غایب، node موجود نیستند؛ در فهرست missing_expected_fields جداگانه با `source_presence=missing` و mapping متناظر ثبت می‌شوند و در شمار inventory موجودها وارد نمی‌شوند.
+- `source_field_count` در Conversion QA برابر تعداد entryهای source_inventory با presence=present است؛ `missing_expected_field_count` جداگانه از فهرست missingها محاسبه می‌شود.
+- `inventory_count` برابر تعداد pointerهای موجود یکتا است. شمار mappingها باید با inventory_count به‌علاوه تعداد مسیرهای missing مورد انتظار که mapping مستقل دارند برابر باشد.
+- این قاعده، تعریف شمارش همین Test Plan است؛ پیش از پیاده‌سازی باید با Manifest Spec هم‌نسخه شود. اگر تغییر قرارداد Manifest لازم شد، آن تغییر باید در مرحله‌ای جداگانه تأیید و ثبت شود.
 
 ## 6. ماتریس اختصاصی پایلوت‌ها
+
+تعداد انتظارهای اختصاصی در این چهار جدول **۳۱ مورد** است: P13-EXP برابر ۸، P20-MATH برابر ۸، P20-HUM برابر ۷ و P20-EXP برابر ۸. این عدد جایگزین شمارش اشتباه ۲۸ در گزارش اولیه ممیزی می‌شود.
 
 ### 6.1 P13-EXP — تجربی ۱۳ آذر ۱۴۰۵
 
@@ -175,17 +181,40 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 - خروجی serialization دوباره parse و از نظر معنایی مقایسه شود.
 - byte-identical بودن فایل خروجی الزام نیست؛ byte preservation و semantic equality جداگانه گزارش شوند.
 
-## 9. دروازه‌ها و توقف
+## 9. وضعیت اجرا، اعتبار Schema و دروازه‌ها
+
+### 9.1 دو حالت اجرایی مجزا
+
+**A. mapping_dry_run**
+- مجاز برای تحلیل نگاشت و تولید Manifest/Conversion QA در staging، فقط پس از تأیید صریح اجرای آن.
+- تا زمانی که کدهای institution و field در رجیستری مصوب نشده‌اند، JSON نهایی Schema v1 تولید نمی‌شود.
+- unresolved مربوط به کد تأییدنشده در Manifest با category=`unapproved_code` و impact=`blocking` ثبت می‌شود.
+- در این حالت `execution.status=blocked` است؛ وضعیت اعتبار Schema مقصد `not_run` یا null در Conversion QA می‌ماند و نباید PASS گزارش شود.
+
+**B. schema_valid_conversion**
+- فقط پس از تصویب کدهای institution/field و رفع سایر موانع نگاشت قابل اجراست.
+- JSON مقصد تولید و با Draft 2020-12 و FormatChecker فعال اعتبارسنجی می‌شود.
+- `execution.status=completed` یعنی اجرای فنی تمام شده، نه پذیرش محتوایی.
+- هر unresolved با impact=blocking مانع پذیرش نهایی است؛ حتی اگر Schema معتبر باشد.
+
+### 9.2 جداسازی وضعیت‌ها
+
+- `Manifest.execution.status` وضعیت اجرای فرایند است و فقط از enum قرارداد Manifest استفاده می‌کند: planned/running/completed/blocked/failed.
+- وضعیت اعتبار ساختاری و معنایی مقصد در Conversion QA ثبت می‌شود؛ این وضعیت‌ها نباید با execution.status یا پذیرش انسانی یکی شوند.
+- `exam.qa` در JSON مقصد فقط QA دامنه آزمون را بیان می‌کند (از جمله count_status و actual_distribution_status) و محل ثبت وضعیت اجرای Adapter یا تأیید انسانی نیست.
+- اگر JSON مقصد به‌علت blocker تولید نشود، نباید یک JSON ناقص یا ساختگی صرفاً برای ثبت وضعیت ساخته شود؛ Manifest و Conversion QA وضعیت blocked را نگه می‌دارند.
 
 ### Gate A — اجازه شروع اجرای آزمایشی
 - تأیید جداگانه کاربر برای پیاده‌سازی/اجرای Adapter.
-- تثبیت نسخه دقیق Schema، Registry، Contract و این Test Plan.
-- تصویب رجیستری کد institution/field یا تعریف صریح توقف پیش از تولید خروجی نهایی.
+- تثبیت نسخه دقیق Schema، Registry، Contract، Manifest Spec و این Test Plan.
+- تصویب رجیستری کد institution/field برای schema_valid_conversion؛ در غیر این صورت فقط mapping_dry_run با وضعیت blocked قابل بررسی است.
 - تعیین رفتار dry-run در حضور unresolvedهای blocking.
 - آماده بودن محیط مجزا و staging خارج از منابع اصلی.
 
 ### Gate B — PASS فنی
-- C-01 تا C-22 و تست‌های اختصاصی طبق انتظار پاس شوند.
+- C-01 تا C-22 و تمام آزمون‌های اختصاصی و Mutation طبق انتظار اجرا شوند.
+- در mapping_dry_run، فقط کیفیت Inventory/Mapping/Manifest قابل PASS است؛ اعتبار Schema مقصد not_run باقی می‌ماند و اجرای کلی blocked است.
+- در schema_valid_conversion، اعتبار Schema و Semantic QA باید واقعاً اجرا و PASS شوند.
 - هش هیچ مبدأیی تغییر نکند.
 - ارجاع evidence/section شکسته وجود نداشته باشد.
 - همه unresolvedها و warningها گزارش شوند.
@@ -219,7 +248,17 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 
 برای هر پایلوت: JSON v1، Mapping Manifest، Conversion QA، گزارش تست با شناسه/نتیجه/شاهد/نسخه ابزار، SHA-256 قبل و بعد مبدأ، و تصمیم مستقل پذیرش/رد/تعلیق. خلاصه کل باید وضعیت چهار پایلوت را جداگانه گزارش کند.
 
-## 12. نتیجه S5.3
+## 12. سابقه اصلاحات ممیزی S5.3-A
+
+| شناسه | اصلاح ثبت‌شده |
+|---|---|
+| S53-A01 | مسیر سند مرجع Schema v1 Test Plan به `research/konkurstudy/schema/SCHEMA_V1_TEST_PLAN.md` اصلاح شد. |
+| S53-A02 | mapping_dry_run از schema_valid_conversion جدا شد؛ نبود کد مصوب، مانع تولید JSON نهایی و عامل blocking است. |
+| S53-A03 | Inventory به‌صورت تمام nodeهای موجود JSON، شامل containerها و فرزندان، با pointer یکتا تعریف شد؛ missingها جدا شمرده می‌شوند. |
+| S53-A04 | execution.status در Manifest از اعتبار Schema/Semantic QA و از exam.qa تفکیک شد. |
+| S53-A05 | شمار آزمون‌های اختصاصی اصلاح شد: ۳۱، نه ۲۸. |
+
+## 13. نتیجه S5.3
 
 S5.3 صرفاً برنامه آزمون را مستند می‌کند:
 - Adapter نوشته یا اجرا نشده است.
@@ -227,4 +266,4 @@ S5.3 صرفاً برنامه آزمون را مستند می‌کند:
 - PDF یا فایل عملیاتی پردازش نشده است.
 - این سند مبنای بازبینی و تصمیم‌گیری برای مرحله بعد است.
 
-گام پیشنهادی بعدی: ممیزی مستقل همین Test Plan در برابر Schema و چهار پایلوت؛ سپس طرح S5.4 برای تعیین تکلیف رجیستری کدها و آماده‌سازی اجرای کنترل‌شده. هرگونه پیاده‌سازی یا اجرای S5.4 نیازمند تأیید صریح جداگانه است.
+گام پیشنهادی بعدی: طرح S5.4 برای تعیین تکلیف رجیستری کدها و آماده‌سازی اجرای کنترل‌شده. اجرای هرگونه پیاده‌سازی یا dry-run نیازمند تأیید صریح جداگانه است. هرگونه پیاده‌سازی یا اجرای S5.4 نیازمند تأیید صریح جداگانه است.
