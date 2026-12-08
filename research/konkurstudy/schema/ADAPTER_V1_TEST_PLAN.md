@@ -211,11 +211,11 @@ SHAهای جدول Git blob SHA هستند، نه SHA-256 بایتی فایل. �
 - تأیید جداگانه کاربر برای پیاده‌سازی/اجرای Adapter.
 - تثبیت نسخه دقیق Schema، Registry، Contract، Manifest Spec و این Test Plan.
 - تصویب رجیستری کد institution/field برای schema_valid_conversion؛ در غیر این صورت mapping_dry_run همچنان می‌تواند از نظر فنی اجرا و تکمیل شود، اما conversion_readiness=blocked و acceptance_status=not_assessed باقی می‌ماند.
-- کنترل انطباق پیاده‌سازی با رفتار تثبیت‌شده S5.5-D برای unresolvedهای blocking و قبولی آزمون‌های C-49 تا C-57؛ تصمیم‌گیری مجدد درباره این رفتار لازم نیست.
+- کنترل انطباق پیاده‌سازی با رفتار تثبیت‌شده S5.5-D و S5.6-C برای unresolvedهای blocking و آزمون‌های C-49 تا C-64؛ تصمیم‌گیری مجدد درباره وضعیت‌ها لازم نیست.
 - آماده بودن محیط مجزا و staging خارج از منابع اصلی.
 
 ### Gate B — PASS فنی
-- C-01 تا C-57، تمام آزمون‌های اختصاصی چهار پایلوت و تمام Mutationهای مصوب طبق انتظار اجرا شوند.
+- C-01 تا C-64، تمام آزمون‌های اختصاصی چهار پایلوت و تمام Mutationهای مصوب طبق انتظار اجرا شوند؛ موارد وابسته به مقصد در mapping_dry_run طبق جدول mode-specific برابر not_applicable هستند.
 - در mapping_dry_run، کیفیت فنی Inventory/Mapping/Manifest/QA می‌تواند PASS شود؛ target_schema_valid و target_semantic_valid باید not_applicable باشند. اگر بسته خروجی کامل و اجرای mode تمام شده باشد execution.status=completed است؛ conversion_readiness در صورت وجود blocker برابر blocked می‌ماند.
 - در schema_valid_conversion، اعتبار Schema و Semantic QA باید واقعاً اجرا و PASS شوند.
 - هش هیچ مبدأیی تغییر نکند.

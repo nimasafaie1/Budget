@@ -215,12 +215,12 @@ S5.2 فقط اسناد طراحی و قواعد نگاشت را تثبیت می�
 
 ### 4. نسخه‌های سازگار اسناد
 
-نسخه‌های طراحی مورد استفاده برای هر اجرای آینده:
-- Adapter Contract: `1.2-draft`
+نسخه‌های جاری و هنجاری مورد استفاده برای هر اجرای آینده:
+- Adapter Contract: `1.3-draft`
 - Field Mapping Registry: `1.1-draft`
 - Section Mapping Rules: `1.1-draft`
-- Mapping Manifest Spec: `1.2-draft`
-- Adapter Test Plan: `1.4-draft`
+- Mapping Manifest Spec: `1.3-draft`
+- Adapter Test Plan: `1.5-draft`
 - Pilot observed-path coverage matrix: `1.0.0`
 - Pilot expected-source-paths matrix: `1.0.1`
 - Target Schema: شناسه و نسخه واقعی از `exam.schema.json` ثبت شود؛ این سند نسخه Schema را تغییر نمی‌دهد.
