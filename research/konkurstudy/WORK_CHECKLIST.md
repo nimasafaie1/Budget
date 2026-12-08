@@ -142,3 +142,15 @@ Artifacts:
 The detail page was opened twice independently. Five grade-12 syllabus rows were recorded with source evidence and confidence. The report flags an unresolved discrepancy: the page header states 80 grade-12 questions, while the five listed row counts sum to 90. Page-range parsing is marked medium confidence because rendered text concatenates the final page number and question count. No actual exam paper or official Kanoon program was independently checked in this pilot.
 
 Stage 1 status: pilot extraction and repository recording completed; data model is demonstrated but not yet approved for bulk rollout. The unresolved count discrepancy and medium-confidence page parsing must be reviewed before schema approval and broad extraction.
+
+
+### Stage 1 — Official-source follow-up (2026-12-08)
+- [x] Follow the detail page's official Kanoon program link.
+- [x] Verify the official strategic-program landing page and locate the grade-12 experimental download entry (dated 1 Aban on the listing).
+- [x] Record the direct PDF URL and the access limitation.
+- [ ] Inspect the PDF contents and match them to the 13 Azar 1405 exam.
+- [ ] Resolve the 80-versus-90 question-count discrepancy.
+- [ ] Establish whether geology is included, optional, or a page/extraction issue.
+- [ ] Compare with the actual exam paper, if a legitimate accessible copy is available.
+
+Follow-up result: the official landing page is accessible, but the linked PDF itself could not be opened or downloaded in this review. The official page therefore does not currently resolve the discrepancy. The pilot remains not approved for bulk extraction.
