@@ -108,7 +108,7 @@ def test_t14_invalid_uri_and_date_rejected_with_format_checker():
 def test_t15_missing_section_reference_rejected():
     document = copy.deepcopy(BASE)
     document["syllabus_rows"][0]["section_id"] = "section-does-not-exist"
-    assert any("missing section_id" in item for item in result(document)["semantic_errors"])
+    assert any("missing or invalid section_id" in item for item in result(document)["semantic_errors"])
 
 
 def test_t16_missing_evidence_reference_rejected():
