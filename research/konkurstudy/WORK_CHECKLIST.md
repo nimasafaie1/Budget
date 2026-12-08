@@ -154,3 +154,19 @@ Stage 1 status: pilot extraction and repository recording completed; data model 
 - [ ] Compare with the actual exam paper, if a legitimate accessible copy is available.
 
 Follow-up result: the official landing page is accessible, but the linked PDF itself could not be opened or downloaded in this review. The official page therefore does not currently resolve the discrepancy. The pilot remains not approved for bulk extraction.
+
+
+### Stage 2 — Comparative pilot (Kanoon, grade 12 experimental, 20 Azar 1405)
+- [x] Select a second detail page from the same provider × grade × field.
+- [x] Open the detail page twice independently and compare key text.
+- [x] Extract exam-level metadata, including the optional grade-12 section and separate grade 10/11 count/time.
+- [x] Extract all four grade-12 syllabus rows.
+- [x] Compare the sum of listed row counts (40) with the announced grade-12 count (40).
+- [x] Record that geology is not listed on this page without inferring a general exclusion.
+- [x] Store the structured JSON and comparative report.
+- [ ] Inspect the official PDF program.
+- [ ] After the scheduled exam, compare with the actual paper if available and permitted.
+- [ ] Resolve the 13 Azar pilot discrepancy (80 vs 90).
+- [ ] Approve the schema for bulk extraction.
+
+Comparative pilot result: the second page is internally consistent (40 listed vs 40 announced), and its grade-12 section is explicitly optional. It is a future scheduled exam relative to 2026-12-08, so no actual-paper distribution is claimed. Page-range parsing remains medium confidence. Bulk extraction remains on hold pending further controlled validation.
