@@ -1,0 +1,22 @@
+source_id,page_range,content_class,extraction_status,priority,notes
+gaj_1405,1-2,grade12_science_and_math_schedule_tables,TEXT_AVAILABLE,1,Rows require per-cell normalization
+gaj_1405,3,grade12_experimental_schedule,TEXT_AVAILABLE,1,Grade and field identified
+gaj_1405,4-5,grade12_math_schedule_tables,TEXT_AVAILABLE,1,Rows require per-cell normalization
+gaj_1405,6,grade12_math_schedule,TEXT_AVAILABLE,1,Grade and field identified
+gaj_1405,7-9,grade12_humanities_schedule_tables,TEXT_AVAILABLE,1,Includes separate language program pages
+gaj_1405,10,grade12_humanities_schedule,TEXT_AVAILABLE,1,Grade and field identified
+gaj_1405,11-22,grades10-11_schedule_tables,TEXT_AVAILABLE,1,Separate grade and field sections
+gaj_1405,23-31,answer_version_and_optional_subject_rules,TEXT_AVAILABLE,1,Not topic-scope rows
+gaj_1404,1-7,grade12_schedule_tables,TEXT_AVAILABLE,2,Includes experimental, math, humanities and language
+gaj_1404,8-9,grade12_exclusive_language,TEXT_AVAILABLE,2,Separate program
+gaj_1404,10-31,lower_grades_and_version_rules,TEXT_AVAILABLE,2,Requires page-level subject mapping
+gaj_1403,1-21,grade12_and_lower_grade_schedule_tables,TEXT_AVAILABLE,3,Older cycle; defer detailed normalization
+gaj_1403,22-30,version_rules_and_other_schedule_sections,TEXT_AVAILABLE,3,Older cycle; defer detailed normalization
+kanoon_1405,1-6,cover_ads_and_general_information,MIXED_TEXT_VISUAL,1,Must distinguish actual schedule from repeated advertising
+kanoon_1405,7,experimental_foundation_and_comparison_exam_topics,TEXT_AVAILABLE_VISUAL_CHECK,1,Table requires full visual row validation
+kanoon_1405,8-9,remedial_and_comparison_exam_dates,TEXT_AVAILABLE,1,Exam type must be stored separately
+kanoon_1405,16,math_foundation_and_comparison_exam_topics,TEXT_AVAILABLE_VISUAL_CHECK,1,Table requires full visual row validation
+kanoon_1405,30-49,art_group_roadmap,TEXT_AVAILABLE_VISUAL_CHECK,1,Multi-subject detailed roadmap
+kanoon_1405,50-102,mixed_schedules_ads_and_other_sections,PARTIAL_TEXT_VISUAL_REVIEW,1,Needs page-type classification
+kanoon_1404,1-77,image_dominant_pages,OCR_REQUIRED,2,Extracted text mostly footer; do not infer scope
+kanoon_1403,1-71,image_dominant_pages,OCR_REQUIRED,3,Extracted text only footer; defer per priority
