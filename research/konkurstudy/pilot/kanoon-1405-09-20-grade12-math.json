@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "exam": {
+    "exam_id": "kanoon-1405-09-20-12-math",
+    "institution": "قلم‌چی",
+    "grade": "دوازدهم",
+    "field": "ریاضی",
+    "academic_year": "۱۴۰۵–۱۴۰۶",
+    "exam_date_fa": "جمعه ۲۰ آذر ۱۴۰۵",
+    "exam_date_iso": null,
+    "exam_title": "آزمون قلم‌چی ۲۰ آذر ۱۴۰۵، دوازدهم ریاضی",
+    "exam_type": "جمع‌بندی",
+    "exam_theme": "جمع‌بندی پاییز: کل کتاب دهم و یازدهم + دوازدهم اختیاری",
+    "delivery_mode": null,
+    "grade12_question_count_announced": 50,
+    "grade12_question_count_optional": true,
+    "grade10_11_question_count_announced": 90,
+    "grade10_11_mandatory": true,
+    "grade10_11_scope_note": "صفحه می‌گوید داوطلب از دهم و یازدهم یکی یا هر دو را پاسخ می‌دهد؛ آمار ۹۰ سؤال برای این بخش در سربرگ اعلام شده است.",
+    "grade12_duration_minutes": 60,
+    "grade10_11_duration_minutes": 125,
+    "total_exam_duration_minutes": 185,
+    "detail_url": "https://konkurstudy.ir/school/plan/exams/gh-r-1405-09-20",
+    "source_index_url": "https://konkurstudy.ir/school/plan/exams",
+    "source_claimed_origin": "برنامه رسمی قلم‌چی",
+    "source_evidence": [
+      {
+        "lines": "L4-L11",
+        "text": "عنوان، تاریخ، نوع جمع‌بندی، ۹۰ سؤال اجباری دهم و یازدهم، ۵۰ سؤال اختیاری دوازدهم و زمان‌ها."
+      },
+      {
+        "lines": "L14-L44",
+        "text": "پنج ردیف بودجه‌بندی دوازدهم: حسابان ۲، هندسه ۳، ریاضیات گسسته، فیزیک ۳ و شیمی ۳."
+      },
+      {
+        "lines": "L103-L104",
+        "text": "پیوند آزمون قبلی/بعدی و ادعای اخذ بودجه‌بندی از برنامه رسمی قلم‌چی همراه با هشدار احتمال تغییر."
+      }
+    ],
+    "confidence": "زیاد برای فراداده، نام درس‌ها و تعداد سؤال‌های قابل‌مشاهده؛ متوسط برای تجزیه بازه صفحات به‌دلیل چسبیدن تعداد سؤال به انتهای بازه در متن استخراجی",
+    "verification_status": "صفحه در دو بازخوانی مستقل (بازکردن از فهرست و بازکردن مستقیم URL) بررسی شد؛ متن خطوط کلیدی یکسان بود.",
+    "temporal_status": "آزمون در تاریخ بررسی ۸ دسامبر ۲۰۲۶ هنوز در آینده است؛ توزیع واقعی سؤال ادعا نمی‌شود.",
+    "notes": [
+      "این رکورد فقط بخش دوازدهم ریاضی را پوشش می‌دهد؛ ردیف‌های دهم و یازدهم در این رکورد ادغام نشده‌اند.",
+      "بخش دوازدهم صریحاً اختیاری و شامل ۵۰ سؤال در ۶۰ دقیقه اعلام شده است.",
+      "داده‌ها بودجه‌بندی اعلام‌شده‌اند، نه توزیع واقعی سؤال‌های دفترچه.",
+      "تاریخ فارسی عیناً حفظ شده و تاریخ ISO تولید نشده است.",
+      "PDF رسمی و دفترچه واقعی آزمون در این مرحله بررسی نشده‌اند."
+    ]
+  },
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-math-calculus2",
+      "subject": "حسابان ۲",
+      "book_or_course": "حسابان ۲",
+      "topic": "فصل‌های ۱، ۲ و ۳",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 58
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۵۸",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L16-L20",
+      "confidence": "متوسط",
+      "verification_status": "دو بازخوانی؛ تفکیک عدد ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-math-geometry3",
+      "subject": "هندسه ۳",
+      "book_or_course": "هندسه ۳",
+      "topic": "فصل ۱",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 9,
+          "end": 31
+        }
+      ],
+      "page_range_source_text": "ص ۹ تا ۳۱",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L22-L26",
+      "confidence": "متوسط",
+      "verification_status": "دو بازخوانی؛ تفکیک عدد ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-math-discrete",
+      "subject": "ریاضیات گسسته",
+      "book_or_course": "ریاضیات گسسته",
+      "topic": "فصل ۱",
+      "subtopic": "گسسته، ص ۱ تا ۳۰",
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 30
+        }
+      ],
+      "page_range_source_text": "گسسته، ص ۱ تا ۳۰",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L28-L32",
+      "confidence": "متوسط",
+      "verification_status": "دو بازخوانی؛ تفکیک عدد ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-math-physics3",
+      "subject": "فیزیک ۳",
+      "book_or_course": "فیزیک ۳",
+      "topic": "فصل‌های ۱ و ۲",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 60
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۶۰",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L34-L38",
+      "confidence": "متوسط",
+      "verification_status": "دو بازخوانی؛ تفکیک عدد ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-20-12-math-chemistry3",
+      "subject": "شیمی ۳",
+      "book_or_course": "شیمی ۳",
+      "topic": "فصل‌های ۱ و ۲ (تا انتهای جاری شدن انرژی با سفر الکترون)",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 44
+        }
+      ],
+      "page_range_source_text": "ص ۱ تا ۴۴",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "اختیاری در بخش دوازدهم",
+      "source_evidence": "L40-L44",
+      "confidence": "متوسط",
+      "verification_status": "دو بازخوانی؛ تفکیک عدد ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن"
+    }
+  ],
+  "qa": {
+    "sum_of_listed_grade12_subject_question_counts": 50,
+    "page_announced_grade12_question_count": 50,
+    "discrepancy": null,
+    "discrepancy_status": "consistent_on_visible_page",
+    "grade12_subjects_listed": [
+      "حسابان ۲",
+      "هندسه ۳",
+      "ریاضیات گسسته",
+      "فیزیک ۳",
+      "شیمی ۳"
+    ],
+    "geology_row_listed": false,
+    "geology_interpretation": "در بخش دوازدهم این صفحه فهرست نشده؛ هیچ نتیجه‌گیری کلی درباره آزمون‌های دیگر نمی‌شود.",
+    "actual_paper_question_distribution": "بررسی نشده؛ دفترچه واقعی استفاده نشده است.",
+    "official_program_pdf": "بررسی نشده.",
+    "required_follow_up": "در صورت ادامه ممیزی، برنامه رسمی PDF و پس از برگزاری دفترچه واقعی جداگانه بررسی شوند."
+  }
+}
