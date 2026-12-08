@@ -1,7 +1,7 @@
 # مشخصات Mapping Manifest — Adapter v1
 
 وضعیت: مشخصات طراحی هم‌تراز‌شده S5.5-D؛ پیاده‌سازی نشده است.
-نسخه: 1.1-draft
+نسخه: 1.2-draft
 
 ## 1. هدف
 
@@ -24,8 +24,10 @@ Manifest باید برای هر ورودی مستقل تولید شود و هم�
 | adapter.version | string | نسخه دقیق Adapter |
 | target.schema_id | string | شناسه Schema مقصد |
 | target.schema_version | string | نسخه مقصد |
-| target.output_path | string/null | مسیر staging یا null پیش از تولید |\n| target.document_status | enum | not_generated/generated/schema_valid/invalid |
-| execution.mode | enum | mapping_dry_run/schema_valid_conversion؛ اجباری و بدون default |\n| execution.status | enum | planned/running/completed/blocked/failed |
+| target.output_path | string/null | مسیر staging یا null پیش از تولید |
+| target.document_status | enum | not_generated/generated/schema_valid/invalid |
+| execution.mode | enum | mapping_dry_run/schema_valid_conversion؛ اجباری و بدون default |
+| execution.status | enum | planned/running/completed/blocked/failed |
 | execution.started_at | string/null | زمان فقط در صورت ثبت واقعی |
 | execution.completed_at | string/null | زمان فقط در صورت ثبت واقعی |
 | conversion_readiness | enum | blocked/eligible_for_independent_review؛ در Conversion QA |
@@ -117,7 +119,7 @@ Manifest معتبر باید این کنترل‌ها را پاس کند:
   "target_presence": "null",
   "target_value": null,
   "mapping_rule_id": "EXAM-DATE-ISO-001",
-  "mapping_registry_version": "1.0-draft",
+  "mapping_registry_version": "1.1-draft",
   "mapping_status": "copied",
   "reason": "مقدار null مبدأ عیناً حفظ شد؛ تاریخ ISO استنتاج نشد.",
   "evidence_ids": []
@@ -239,18 +241,37 @@ Test Plan باید دست‌کم این موارد را اجرا کند:
 
 ## الحاقیه هنجاری S5.5-D — وضعیت‌ها، نسخه و expected paths (نسخه 1.1)
 
-### 1. نسخه‌های مرجع
+### 1. نسخه‌های مرجع و provenance کامل
 
-این Manifest باید نسخه دقیق تمام قراردادهای مورد استفاده را ثبت کند:
-- Adapter Contract `1.2-draft`
-- Field Mapping Registry `1.1-draft`
-- Section Mapping Rules `1.1-draft`
-- Mapping Manifest Spec `1.1-draft`
-- Adapter Test Plan `1.3-draft`
-- Observed Path Matrix `1.0.0`
-- Expected Source Path Matrix `1.0.0`
+Manifest باید یک آرایه الزامی با نام `design_provenance` داشته باشد. هر رکورد این آرایه حداقل شامل فیلدهای زیر است:
+- `document_id`: شناسه ثابت و یکتای سند در این قرارداد.
+- `path`: مسیر دقیق فایل در مخزن.
+- `version`: نسخه اعلام‌شده در سربرگ سند یا نسخه محتوایی صریح فایل.
+- `git_blob_sha`: Git Blob SHA چهل‌رقمی lowercase که از همان commit/branch مبنای اجرا دریافت شده است.
+- `role`: یکی از `design_contract`, `mapping_registry`, `section_rules`, `manifest_spec`, `test_plan`, `observed_matrix`, `expected_matrix`, `target_schema`, `entity_registry_contract`, `entity_registry_data`.
 
-نسخه به‌تنهایی کافی نیست؛ Blob SHA هر سند نیز باید در conversion provenance ثبت شود. این فهرست فقط baseline طراحی S5.5-D است و باید در صورت تغییر اسناد به‌روزرسانی شود.
+برای هر اجرا باید دقیقاً یک رکورد برای هر یک از اسناد زیر وجود داشته باشد؛ شناسه‌ها یکتا باشند و هیچ رکوردی با path یا version خالی پذیرفته نیست:
+
+| document_id | path | version مبنا |
+|---|---|---|
+| `adapter_contract` | `research/konkurstudy/schema/ADAPTER_V1_CONTRACT.md` | `1.2-draft` |
+| `field_mapping_registry` | `research/konkurstudy/schema/FIELD_MAPPING_REGISTRY.md` | `1.1-draft` |
+| `section_mapping_rules` | `research/konkurstudy/schema/SECTION_MAPPING_RULES.md` | `1.1-draft` |
+| `mapping_manifest_spec` | `research/konkurstudy/schema/MAPPING_MANIFEST_SPEC.md` | `1.2-draft` |
+| `adapter_test_plan` | `research/konkurstudy/schema/ADAPTER_V1_TEST_PLAN.md` | `1.4-draft` |
+| `observed_path_matrix` | `research/konkurstudy/schema/PILOT_V01_FIELD_COVERAGE_MATRIX.md` | `1.0.0` |
+| `expected_source_paths_matrix` | `research/konkurstudy/schema/PILOT_V01_EXPECTED_SOURCE_PATHS_MATRIX.md` | `1.0.1` |
+| `target_schema` | `research/konkurstudy/schema/exam.schema.json` | مقدار `schema_version` داخل Schema؛ همراه `$id` |
+| `entity_registry_contract` | `research/konkurstudy/registry/ENTITY_CODE_REGISTRY_V1_CONTRACT.md` | `1.0.0` |
+| `entity_registry_data` | `research/konkurstudy/registry/entity-code-registry.v1.json` | مقدار `registry_version` داخل JSON |
+
+برای `target_schema` علاوه بر فیلدهای عمومی، `schema_id` نیز الزامی است. برای `entity_registry_data` مقدار `registry_version` باید از خود فایل خوانده شود، نه از حافظه یا مقدار hard-code شده.
+
+نسخه Adapter نیز در `adapter.version` ثبت می‌شود. پس از ایجاد پیاده‌سازی، `adapter.source_path` و `adapter.source_git_blob_sha` باید به سربرگ Manifest افزوده شوند تا کد دقیق اجراشده قابل ردیابی باشد. پیش از وجود فایل پیاده‌سازی، اجرای واقعی Adapter مجاز نیست.
+
+Git Blob SHA با SHA-256 بایتی فایل مبدأ یا فایل خروجی یکسان فرض نمی‌شود؛ هر دو نوع hash، در صورت نیاز، با نام فیلد مستقل ثبت شوند. Test Report باید همین مجموعه provenance را با Manifest تطبیق دهد.
+
+این فهرست baseline اسناد S5.5-F است و هر تغییر سند، Schema یا Registry مستلزم به‌روزرسانی version و Git Blob SHA در اجرای بعدی است.
 
 ### 2. source inventory و missing expected
 
