@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "exam": {
+    "exam_id": "kanoon-1405-09-13-12-exp",
+    "institution": "قلم‌چی",
+    "grade": "دوازدهم",
+    "field": "تجربی",
+    "academic_year": "۱۴۰۵–۱۴۰۶",
+    "exam_date_fa": "جمعه ۱۳ آذر ۱۴۰۵",
+    "exam_date_iso": null,
+    "exam_title": "آزمون قلم‌چی ۱۳ آذر ۱۴۰۵، دوازدهم تجربی",
+    "exam_type": "پیشروی",
+    "delivery_mode": "برگزاری آنلاین",
+    "grade12_question_count_announced": 80,
+    "grade12_duration_minutes": 95,
+    "total_exam_duration_minutes": 180,
+    "optional_grade10_11_section_present": true,
+    "general_booklet_optional": true,
+    "detail_url": "https://konkurstudy.ir/school/plan/exams/gh-t-1405-09-13",
+    "source_index_url": "https://konkurstudy.ir/school/plan/exams",
+    "source_claimed_origin": "برنامهٔ رسمی قلم‌چی",
+    "source_evidence": [
+      {
+        "lines": "L2-L12",
+        "text": "عنوان صفحه دوازدهم تجربی؛ روز آزمون جمعه ۱۳ آذر ۱۴۰۵؛ نوع پیشروی؛ برگزاری آنلاین؛ ۸۰ سؤال دوازدهم در ۹۵ دقیقه."
+      },
+      {
+        "lines": "L15-L45",
+        "text": "بخش دوازدهم شامل زیست ۳، فیزیک ۳، شیمی ۳، ریاضی ۳ و زمین‌شناسی است."
+      },
+      {
+        "lines": "L123",
+        "text": "سایت می‌گوید بودجه‌بندی از برنامه رسمی قلم‌چی برداشته شده و ممکن است برنامه مؤسسه تغییر کند."
+      }
+    ],
+    "confidence": "high for page metadata; medium for page-range parsing because the rendered text concatenates page ranges and question counts",
+    "verification_status": "source page reopened independently; internal consistency issue remains unresolved",
+    "notes": [
+      "This record represents announced syllabus on the website, not measured question distribution from an actual exam paper.",
+      "The page also contains separate grade 10 and grade 11 optional sections; they are not included in this grade-12 pilot record.",
+      "The general booklet is explicitly described as optional.",
+      "Date is retained in Persian only; no ISO date is assigned."
+    ]
+  },
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "kanoon-1405-09-13-12-exp-bio3",
+      "subject": "زیست ۳",
+      "book_or_course": "زیست‌شناسی ۳",
+      "topic": "انتقال اطلاعات در نسل‌ها",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 37,
+          "end": 42
+        },
+        {
+          "start": 43,
+          "end": 46
+        }
+      ],
+      "page_range_source_text": "ص ۳۷ تا ۴۲ و ص ۴۳ تا ۴۶",
+      "announced_question_count": 20,
+      "syllabus_scope_type": "در بخش دوازدهم؛ اختیاری بودن تصریح نشده",
+      "source_evidence": "L17-L21: زیست ۳؛ انتقال اطلاعات در نسل‌ها؛ «ص ۳۷ تا ۴۲ و ص ۴۳ تا ۴۶۲۰ سؤال»",
+      "confidence": "medium",
+      "verification_status": "صفحه دوباره بازخوانی شد؛ تفکیک ۲۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن صفحه انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-13-12-exp-phy3",
+      "subject": "فیزیک ۳",
+      "book_or_course": "فیزیک ۳",
+      "topic": "دینامیک",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 27,
+          "end": 35
+        },
+        {
+          "start": 35,
+          "end": 41
+        }
+      ],
+      "page_range_source_text": "ص ۲۷ تا ۳۵ و ص ۳۵ تا ۴۱",
+      "announced_question_count": 20,
+      "syllabus_scope_type": "در بخش دوازدهم؛ اختیاری بودن تصریح نشده",
+      "source_evidence": "L23-L27: فیزیک ۳؛ دینامیک؛ «ص ۲۷ تا ۳۵ و ص ۳۵ تا ۴۱۲۰ سؤال»",
+      "confidence": "medium",
+      "verification_status": "صفحه دوباره بازخوانی شد؛ تفکیک ۲۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن صفحه انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-13-12-exp-chem3",
+      "subject": "شیمی ۳",
+      "book_or_course": "شیمی ۳",
+      "topic": "آسایش و رفاه در سایه شیمی",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 37,
+          "end": 41
+        },
+        {
+          "start": 42,
+          "end": 44
+        }
+      ],
+      "page_range_source_text": "ص ۳۷ تا ۴۱ و ص ۴۲ تا ۴۴",
+      "announced_question_count": 20,
+      "syllabus_scope_type": "در بخش دوازدهم؛ اختیاری بودن تصریح نشده",
+      "source_evidence": "L29-L33: شیمی ۳؛ آسایش و رفاه در سایه شیمی؛ «ص ۳۷ تا ۴۱ و ص ۴۲ تا ۴۴۲۰ سؤال»",
+      "confidence": "medium",
+      "verification_status": "صفحه دوباره بازخوانی شد؛ تفکیک ۲۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن صفحه انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-13-12-exp-math3",
+      "subject": "ریاضی ۳",
+      "book_or_course": "ریاضی ۳",
+      "topic": "مثلثات (معادلات مثلثاتی) + حد بی‌نهایت (حد توابع کسری و پیوستگی) + پایه مرتبط ریاضی ۱ و ریاضی ۲",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 42,
+          "end": 48
+        },
+        {
+          "start": 49,
+          "end": 53
+        }
+      ],
+      "page_range_source_text": "ص ۴۲ تا ۴۸ و ص ۴۹ تا ۵۳",
+      "announced_question_count": 20,
+      "syllabus_scope_type": "در بخش دوازدهم؛ اختیاری بودن تصریح نشده",
+      "source_evidence": "L35-L39: ریاضی ۳ و موضوعات مذکور؛ «ص ۴۲ تا ۴۸ و ص ۴۹ تا ۵۳۲۰ سؤال»",
+      "confidence": "medium",
+      "verification_status": "صفحه دوباره بازخوانی شد؛ تفکیک ۲۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن صفحه انجام شده است"
+    },
+    {
+      "syllabus_row_id": "kanoon-1405-09-13-12-exp-geo",
+      "subject": "زمین‌شناسی",
+      "book_or_course": "زمین‌شناسی",
+      "topic": "آفرینش کیهان و تکوین زمین / منابع معدنی و ذخایر انرژی، زیربنای تمدن و توسعه / منابع آب و خاک",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 9,
+          "end": 58
+        }
+      ],
+      "page_range_source_text": "ص ۹ تا ۵۸",
+      "announced_question_count": 10,
+      "syllabus_scope_type": "در بخش دوازدهم؛ اختیاری بودن تصریح نشده",
+      "source_evidence": "L41-L45: زمین‌شناسی؛ سه عنوان موضوعی؛ «ص ۹ تا ۵۸۱۰ سؤال»",
+      "confidence": "medium",
+      "verification_status": "صفحه دوباره بازخوانی شد؛ تفکیک ۱۰ سؤال از انتهای بازه صفحات بر اساس الگوی متن صفحه انجام شده است"
+    }
+  ],
+  "qa": {
+    "sum_of_listed_subject_question_counts": 90,
+    "page_announced_grade12_question_count": 80,
+    "discrepancy": "مجموع تعداد سؤال‌های درج‌شده برای پنج ردیف دوازدهم ۹۰ است، اما سربرگ صفحه ۸۰ سؤال دوازدهم اعلام می‌کند.",
+    "discrepancy_status": "unresolved",
+    "required_follow_up": "بررسی برنامه رسمی قلم‌چی و در صورت دسترسی دفترچه آزمون؛ تعیین اینکه زمین‌شناسی در شمارش ۸۰ سؤال منظور شده، اختیاری بوده یا خطای صفحه/استخراج است. تا آن زمان هیچ‌یک از اعداد اصلاح نشود.",
+    "actual_paper_question_distribution": "not checked; no actual question paper used"
+  }
+}
