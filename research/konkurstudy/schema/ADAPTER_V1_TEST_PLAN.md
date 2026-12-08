@@ -267,3 +267,50 @@ S5.3 صرفاً برنامه آزمون را مستند می‌کند:
 - این سند مبنای بازبینی و تصمیم‌گیری برای مرحله بعد است.
 
 گام پیشنهادی بعدی: طرح S5.4 برای تعیین تکلیف رجیستری کدها و آماده‌سازی اجرای کنترل‌شده. اجرای هرگونه پیاده‌سازی یا dry-run نیازمند تأیید صریح جداگانه است. هرگونه پیاده‌سازی یا اجرای S5.4 نیازمند تأیید صریح جداگانه است.
+
+
+---
+
+## الحاقیه اجرایی S5.5-B — آزمون‌های هم‌نسخه‌شده (نسخه 1.2)
+
+### 1. تفکیک حالت اجرا
+
+- در `mapping_dry_run` فقط Manifest و Conversion QA تولید می‌شوند؛ سند Schema v1 نباید وجود داشته باشد.
+- در Dry Run تمام targetها `not_generated` و QA اعتبارسنجی مقصد `not_applicable` هستند.
+- `schema_valid_conversion` تنها پس از تصویب Registry و رفع تمام blocking unresolvedها مجاز است.
+- تست Dry Run باید عدم وجود فایل مقصد را کنترل کند؛ صرفاً null بودن مسیر کافی نیست.
+
+### 2. آزمون‌های تکمیلی مشترک
+
+| شناسه | سناریو | معیار PASS |
+|---|---|---|
+| C-23 | ریشه JSON با pointer خالی | دقیقاً یک entry با pointer برابر `""` |
+| C-24 | object/array خالی و تو‌در‌تو | هر container و فرزند یک entry مستقل |
+| C-25 | کلید دارای `~` یا `/` | RFC 6901 escape دقیق |
+| C-26 | ترتیب array و object | array بر اساس index؛ object بر اساس ترتیب lexical تعیین‌شده |
+| C-27 | missing expected در برابر null | missing در فهرست جدا؛ null در inventory حاضر |
+| C-28 | شمارش Manifest | mapping_count = inventory_count + missing_expected_field_count |
+| C-29 | Dry Run output contract | Manifest و QA موجود؛ JSON مقصد تولید نشده |
+| C-30 | Rule ID coverage | هر mapping دارای دقیقاً یک Rule ID معتبر |
+| C-31 | verification mapping | فقط رشته‌های دقیق جدول؛ هر متن ناشناخته unresolved/blocking |
+| C-32 | deterministic evidence IDs | pointer منبع متفاوت => ورودی canonical و شناسه مستقل؛ اجرای مجدد برابر |
+| C-33 | deterministic section IDs | شناسه مستقل از ترتیب پیمایش و پایدار در اجرای مجدد |
+| C-34 | hash collision guard | collision یا canonical-input mismatch موجب توقف |
+| C-35 | destination trace | هر node مقصد در حالت نهایی دارای mapping/rule trace |
+| C-36 | no invented missing paths | مسیر غایب خارج از expected-field matrix ثبت missing نشود |
+
+### 3. بردارهای آزمون شناسه
+
+برای تمام generated IDها الگوریتم یکسان است:
+`canonical_input = ["chapalma-adapter-id-v1", entity_type, exam_id, source_json_pointer]`
+
+- JSON serialization: UTF-8، compact، بدون BOM، ensure_ascii=false، Unicode NFC برای رشته‌ها.
+- hash: SHA-256.
+- قالب: `<prefix>_<64 lowercase hex>`؛ prefix برای evidence برابر `ev1` و برای section برابر `sec1`.
+- collision check باید علاوه بر یکتایی hash، canonical input ذخیره‌شده برای هر ID را مقایسه کند.
+- evidence pointer به هر عضو مستقل آرایه source_evidence اشاره می‌کند؛ pointer propertyهای فرزند همان evidence ID را به‌عنوان یک شاهد جدید تولید نمی‌کند.
+- section input از anchor pointer/role مطابق Section Mapping Rules ساخته می‌شود؛ قاعده section نسبت به فرمول عمومی entity_type precedence دارد.
+
+### 4. وضعیت آزمون‌ها
+
+C-23 تا C-36 افزوده شدند؛ تعداد تست‌های اختصاصی چهار پایلوت (۳۱) بدون تغییر است. این سند برنامه آزمون است و هیچ‌یک از تست‌های جدید در S5.5-B اجرا نشده‌اند.
