@@ -57,15 +57,17 @@ class RegistryV1Tests(unittest.TestCase):
         doc["entities"][1]["entity_id"] = doc["entities"][0]["entity_id"]
         self.assertTrue(any("duplicate entity_id" in e for e in validate_registry(doc)))
 
-    def test_r07_duplicate_code_fails(self):
+    def test_r07_duplicate_code_within_same_entity_type_fails(self):
         doc = approved_fixture()
-        doc["entities"][1]["code"] = doc["entities"][0]["code"]
+        doc["entities"][2]["code"] = doc["entities"][1]["code"]
         self.assertTrue(any("duplicate global code" in e for e in validate_registry(doc)))
 
     def test_r08_global_code_uniqueness_cross_types(self):
         doc = approved_fixture()
-        doc["entities"][1]["code"] = "INST_OTHER"
-        self.assertTrue(any("code prefix mismatch" in e for e in validate_registry(doc)))
+        doc["entities"][1]["code"] = doc["entities"][0]["code"]
+        errors = validate_registry(doc)
+        self.assertTrue(any("duplicate global code" in e for e in errors))
+        self.assertTrue(any("code prefix mismatch" in e for e in errors))
 
     def test_r09_proposed_null_code_passes(self):
         self.assertEqual(validate_registry(load_fixture()), [])
@@ -136,8 +138,24 @@ class RegistryV1Tests(unittest.TestCase):
 
     def test_r20_duplicate_alias_across_entities_fails(self):
         doc = approved_fixture()
-        doc["entities"][1]["aliases"].append({"value": "قلم‌چی", "evidence_ids": ["ev-field-exp-p13"]})
-        self.assertTrue(any("canonical/alias collision" in e for e in validate_registry(doc)))
+        field_entity = doc["entities"][1]
+        field_entity["evidence"].append({
+            "evidence_id": "ev-field-exp-alias-collision",
+            "source_type": "test_fixture",
+            "source_ref": "test://registry/alias-collision",
+            "locator": "aliases[0]",
+            "observed_value": "قلم‌چی",
+            "observed_at": None,
+            "confidence": "medium",
+            "supports": "alias"
+        })
+        field_entity["aliases"].append({
+            "value": "قلم‌چی",
+            "evidence_ids": ["ev-field-exp-alias-collision"]
+        })
+        errors = validate_registry(doc)
+        self.assertTrue(any("canonical/alias collision" in e for e in errors))
+        self.assertFalse(any("evidence reference invalid" in e for e in errors))
 
     def test_r21_fuzzy_typo_does_not_match(self):
         result = resolve_entity(approved_fixture(), "institution", "قلم چی")
