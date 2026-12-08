@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "exam": {
+    "exam_id": "fixture-kanoon-grade12-experimental-1405-09-20",
+    "institution": {
+      "code": "fixture-institution",
+      "name": "مؤسسه آزمایشی"
+    },
+    "grade": 12,
+    "field": {
+      "code": "fixture-field",
+      "name": "رشته آزمایشی"
+    },
+    "academic_year": "1405-1406",
+    "exam_date_fa": "تاریخ آزمایشی؛ نه یک آزمون واقعی",
+    "exam_date_iso": null,
+    "exam_title": "Fixture مصنوعی برای اعتبارسنجی Schema v1",
+    "exam_type": null,
+    "exam_theme": null,
+    "detail_url": "https://example.invalid/fixture/exam",
+    "source_index_url": null,
+    "evidence_ids": [
+      "ev-fixture-detail"
+    ],
+    "confidence": "unknown",
+    "confidence_reason": "داده کاملاً مصنوعی است و هیچ ادعای واقعی درباره آزمون ندارد.",
+    "verification_status": "not_checked"
+  },
+  "exam_sections": [
+    {
+      "section_id": "sec-fixture-grade12",
+      "grades": [
+        12
+      ],
+      "announced_question_count": 1,
+      "duration_minutes": null,
+      "participation_requirement": "optional",
+      "selection_rule": "all",
+      "source_evidence_ids": [
+        "ev-fixture-detail"
+      ]
+    }
+  ],
+  "syllabus_rows": [
+    {
+      "syllabus_row_id": "row-fixture-subject-1",
+      "section_id": "sec-fixture-grade12",
+      "subject": "درس آزمایشی",
+      "book_or_course": null,
+      "topic": "مبحث آزمایشی",
+      "subtopic": null,
+      "page_ranges": [
+        {
+          "start": 1,
+          "end": 2
+        }
+      ],
+      "page_range_source_text": "صفحات آزمایشی ۱ تا ۲",
+      "announced_question_count": 1,
+      "scope_type": "optional",
+      "evidence_ids": [
+        "ev-fixture-detail"
+      ],
+      "confidence": "unknown",
+      "confidence_reason": "مقدار صرفاً برای تست ساختاری است."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-fixture-detail",
+      "source_type": "other",
+      "source_url": "https://example.invalid/fixture/exam",
+      "locator": "synthetic-fixture",
+      "raw_text": "شاهد کاملاً مصنوعی؛ برگرفته از منبع واقعی نیست.",
+      "extraction_method": null,
+      "observed_at": null
+    }
+  ],
+  "actual_paper_distribution": [],
+  "qa": {
+    "structural_status": "not_checked",
+    "referential_status": "not_checked",
+    "count_status": "not_checked",
+    "actual_distribution_status": "not_available",
+    "issues": [
+      "این سند فقط fixture مصنوعی است؛ آزمون یا PDF واقعی را توصیف نمی‌کند."
+    ]
+  }
+}
