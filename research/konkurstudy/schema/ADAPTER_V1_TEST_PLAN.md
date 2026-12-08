@@ -314,3 +314,32 @@ S5.3 صرفاً برنامه آزمون را مستند می‌کند:
 ### 4. وضعیت آزمون‌ها
 
 C-23 تا C-36 افزوده شدند؛ تعداد تست‌های اختصاصی چهار پایلوت (۳۱) بدون تغییر است. این سند برنامه آزمون است و هیچ‌یک از تست‌های جدید در S5.5-B اجرا نشده‌اند.
+
+
+### 5. بردارهای آزمون ثابت برای generated IDs
+
+برای evidence:
+`canonical_input = ["chapalma-adapter-id-v1","evidence",exam_id,source_json_pointer]`
+
+- `source_json_pointer` مسیر دقیق عضو evidence در آرایه مبدأ است، نه مسیر property آن.
+- canonical JSON با UTF-8، compact separators، بدون BOM و Unicode NFC برای رشته‌ها ساخته شود.
+- SHA-256 کامل و lowercase استفاده شود؛ شناسه `ev1_<64 hex>`.
+- در صورت hash یکسان با canonical input متفاوت، collision و توقف blocking.
+- اجرای مجدد برای ورودی/نسخه یکسان باید ID یکسان بسازد.
+
+برای section:
+`canonical_input = ["chapalma-adapter-id-v1","section",exam_id,sorted_anchor_pointers,section_role]`
+با همان قواعد serialization/hash و شناسه `sec1_<64 hex>`. این تعریف بخش 1.1 در SECTION_MAPPING_RULES مرجع است و بر فرمول عمومی entity_type تقدم دارد.
+
+### 6. آزمون‌های تکمیلی برای Rule و source coverage
+
+| شناسه | سناریو | معیار PASS |
+|---|---|---|
+| C-37 | همه Rule IDهای ماتریس | هر Rule ID در FIELD_MAPPING_REGISTRY تعریف‌شده و معتبر باشد |
+| C-38 | هر مسیر موجود | دقیقاً یک Rule ID و یک mapping مستقل داشته باشد |
+| C-39 | evidence array در exam | هر عضو object به evidence مستقل؛ هر property inventory جدا |
+| C-40 | source_evidence در syllabus row | string locator به‌عنوان متن خام/locator؛ نه object فرض شود |
+| C-41 | QA مبدأ | تمام nodeهای /qa در Manifest؛ بدون تفسیر به actual distribution |
+| C-42 | بخش‌های دارای count/duration | فقط طبق anchor و role مصوب؛ داده ناسازگار blocking |
+| C-43 | متن verification چهار پایلوت | هر چهار مقدار سطح آزمون دقیقاً independently_rechecked؛ هیچ‌کدام cross_checked |
+| C-44 | confidence چندسطحی آزمون | به high/medium تقلیل داده نشود؛ unresolved طبق قرارداد |
