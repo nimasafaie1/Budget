@@ -338,8 +338,13 @@ C-23 تا C-36 افزوده شدند؛ تعداد تست‌های اختصاصی
 | C-37 | همه Rule IDهای ماتریس | هر Rule ID در FIELD_MAPPING_REGISTRY تعریف‌شده و معتبر باشد |
 | C-38 | هر مسیر موجود | دقیقاً یک Rule ID و یک mapping مستقل داشته باشد |
 | C-39 | evidence array در exam | هر عضو object به evidence مستقل؛ هر property inventory جدا |
-| C-40 | source_evidence در syllabus row | string locator به‌عنوان متن خام/locator؛ نه object فرض شود |
+| C-40 | source_evidence در syllabus row | کل رشته عیناً حفظ؛ locator از متن جدا نشود مگر grammar مصوب؛ text_kind مشخص و evidence ID pointer-based |
 | C-41 | QA مبدأ | تمام nodeهای /qa در Manifest؛ بدون تفسیر به actual distribution |
 | C-42 | بخش‌های دارای count/duration | فقط طبق anchor و role مصوب؛ داده ناسازگار blocking |
 | C-43 | متن verification چهار پایلوت | هر چهار مقدار سطح آزمون دقیقاً independently_rechecked؛ هیچ‌کدام cross_checked |
 | C-44 | confidence چندسطحی آزمون | به high/medium تقلیل داده نشود؛ unresolved طبق قرارداد |
+
+
+| C-45 | رشته ترکیبی locator/توضیح در syllabus source_evidence | کل مقدار raw_text حفظ؛ locator=null؛ هیچ regex/تقسیم حدسی انجام نشود |
+| C-46 | Dry Run mode در Manifest | execution.mode اجباری؛ target.document_status=not_generated؛ target output path null |
+| C-47 | text_kind برای تمام evidenceهای پایلوت | خلاصه تحلیلگر به‌عنوان نقل‌قول لفظی علامت‌گذاری نشود |
