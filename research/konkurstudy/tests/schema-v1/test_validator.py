@@ -191,3 +191,94 @@ def test_t22_actual_distribution_without_valid_evidence_rejected():
 
 def test_schema_definition_is_valid():
     validate_schema(SCHEMA)
+
+
+def test_t17_duplicate_syllabus_row_ids_rejected():
+    document = copy.deepcopy(BASE)
+    duplicate = copy.deepcopy(document["syllabus_rows"][0])
+    document["syllabus_rows"].append(duplicate)
+    assert any("duplicate syllabus_row_id" in item for item in semantic_errors(document))
+
+
+def test_t17_duplicate_evidence_ids_rejected():
+    document = copy.deepcopy(BASE)
+    duplicate = copy.deepcopy(document["evidence"][0])
+    document["evidence"].append(duplicate)
+    assert any("duplicate evidence_id" in item for item in semantic_errors(document))
+
+
+def test_t17_duplicate_distribution_ids_rejected():
+    document = copy.deepcopy(BASE)
+    distribution = {
+        "distribution_id": "dist-fixture-duplicate",
+        "section_id": "sec-fixture-grade12",
+        "subject": "درس آزمایشی",
+        "actual_question_count": 3,
+        "source_file": {
+            "file_name": "synthetic-paper.pdf",
+            "sha256": "a" * 64,
+            "page_count": 2,
+        },
+        "evidence_ids": ["ev-fixture-detail"],
+        "confidence": "unknown",
+        "verification_status": "not_checked",
+    }
+    document["actual_paper_distribution"] = [
+        copy.deepcopy(distribution),
+        copy.deepcopy(distribution),
+    ]
+    assert any("duplicate distribution_id" in item for item in semantic_errors(document))
+
+
+def test_evidence_references_checked_at_exam_and_section_levels():
+    document = copy.deepcopy(BASE)
+    document["exam"]["evidence_ids"] = ["missing-exam-evidence"]
+    document["exam_sections"][0]["source_evidence_ids"] = ["missing-section-evidence"]
+    errors = semantic_errors(document)
+    assert any("missing-exam-evidence" in item for item in errors)
+    assert any("missing-section-evidence" in item for item in errors)
+
+
+def test_evidence_references_checked_at_actual_distribution_level():
+    document = copy.deepcopy(BASE)
+    document["actual_paper_distribution"] = [{
+        "distribution_id": "dist-fixture-ref-check",
+        "section_id": "sec-fixture-grade12",
+        "subject": "درس آزمایشی",
+        "actual_question_count": 3,
+        "source_file": {
+            "file_name": "synthetic-paper.pdf",
+            "sha256": "a" * 64,
+            "page_count": 2,
+        },
+        "evidence_ids": ["missing-actual-evidence"],
+        "confidence": "unknown",
+        "verification_status": "not_checked",
+    }]
+    assert any(
+        "missing-actual-evidence" in item
+        for item in semantic_errors(document)
+    )
+
+
+def test_t22_incomplete_source_file_metadata_rejected_semantically():
+    document = copy.deepcopy(BASE)
+    document["actual_paper_distribution"] = [{
+        "distribution_id": "dist-fixture-incomplete-file",
+        "section_id": "sec-fixture-grade12",
+        "subject": "درس آزمایشی",
+        "actual_question_count": 3,
+        "source_file": {
+            "file_name": "",
+            "sha256": "",
+            "page_count": 0,
+        },
+        "evidence_ids": ["ev-fixture-detail"],
+        "confidence": "unknown",
+        "verification_status": "not_checked",
+    }]
+    assert any(
+        "incomplete source_file metadata" in item
+        for item in semantic_errors(document)
+    )
+
