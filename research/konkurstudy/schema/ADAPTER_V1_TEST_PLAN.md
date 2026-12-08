@@ -415,6 +415,7 @@ Test Report باید نسخه و Blob SHA تمام اسناد فهرست‌شد�
 | C-61 | preflight محیط Python | Python دقیقاً 3.11.9 و چهار بسته با نسخه‌های pin شده import شوند؛ هر اختلاف بدون نصب/تغییر خودکار، preflight را blocked کند |
 | C-62 | نسخه‌های هم‌تراز provenance | Contract=1.3-draft، Manifest Spec=1.3-draft و Test Plan=1.5-draft؛ نسخه و Blob SHA تمام ده مرجع از یک commit مبنا ثبت و تطبیق شوند |
 | C-63 | عدم overwrite و عدم reuse staging | اگر مسیر conversion_id از قبل وجود دارد، اجرا پیش از نوشتن متوقف شود؛ هیچ فایل قبلی حذف یا بازنویسی نشود |
+| C-64 | تفکیک QA Manifest/Source/Target | `manifest_structural_valid`، `source_mapping_semantic_valid` و `manifest_reference_integrity_valid` واقعاً اجرا شوند؛ در Dry Run دو فیلد target دقیقاً `not_applicable` باشند؛ هیچ وضعیت مقصد PASS جعل نشود |
 
 ### 3. مسیر staging و محیط مرجع
 
@@ -429,10 +430,22 @@ Test Report باید نسخه و Blob SHA تمام اسناد فهرست‌شد�
 ### 4. به‌روزرسانی Gateها
 
 - Gate A برای mapping_dry_run باید انطباق نسخه‌ها، ده مرجع provenance، preflight محیط، staging تازه و اجرای آزمون‌های مرتبط را بررسی کند. تصویب Registry برای اجرای فنی Dry Run لازم نیست؛ همچنان blocker مربوط به readiness باقی می‌ماند.
-- Gate B برای mapping_dry_run شامل C-01 تا C-63، تمام 31 آزمون اختصاصی چهار پایلوت و 12 Mutation است؛ آزمون‌های مقصدی فقط در mode تبدیل نهایی قابل PASS هستند و در Dry Run باید not_applicable گزارش شوند.
+- Gate B برای mapping_dry_run شامل C-01 تا C-64، تمام 31 آزمون اختصاصی چهار پایلوت و 12 Mutation است؛ آزمون‌های مقصدی فقط در mode تبدیل نهایی قابل PASS هستند و در Dry Run باید not_applicable گزارش شوند.
 - Gate B برای schema_valid_conversion علاوه بر موارد مشترک، اعتبار Schema و Semantic مقصد را واقعاً اجرا می‌کند.
 - Gate C و پذیرش مستقل همچنان جداگانه‌اند؛ عبور Gate B مجوز پذیرش یا استخراج انبوه نیست.
 
 ### 5. مرز مجوز
 
 این الحاقیه فقط Test Plan را تکمیل می‌کند. اجرای تست‌ها، ساخت محیط، نصب بسته، نوشتن Adapter یا اجرای mapping_dry_run همچنان نیازمند تأیید صریح جداگانه کاربر است.
+
+
+### 6. نام‌های الزامی QA در هر دو mode
+
+Test Report باید عیناً این فیلدها را گزارش کند:
+- `manifest_structural_valid`
+- `source_mapping_semantic_valid`
+- `manifest_reference_integrity_valid`
+- `target_schema_valid`
+- `target_semantic_valid`
+
+سه فیلد اول در هر دو mode آزموده می‌شوند. دو فیلد target در `mapping_dry_run` دقیقاً `not_applicable` هستند و در `schema_valid_conversion` فقط پس از تولید مقصد و اجرای واقعی اعتبارسنجی می‌توانند pass/fail شوند. C-64 این جداسازی را کنترل می‌کند.
