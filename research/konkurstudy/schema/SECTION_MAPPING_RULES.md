@@ -134,13 +134,13 @@
 برای sectionهایی که از یک منبع مشخص و بدون ابهام ساخته می‌شوند، شناسه بر پایه نقش معنایی section و pointer مبدأ ساخته می‌شود؛ از شمارنده وابسته به ترتیب پیمایش استفاده نمی‌شود.
 
 ورودی canonical الگوریتم:
-`["chapalma-adapter-id-v1","section",exam_id,source_anchor_pointer,section_role]`
+`["chapalma-adapter-id-v1","section",exam_id,sorted_anchor_pointers,section_role]`
 
 - آرایه JSON با UTF-8، بدون BOM، بدون فاصله اضافی و با Unicode NFC سریال می‌شود.
 - رشته‌ها عیناً پس از NFC؛ هیچ trim یا اصلاح نویسه‌ای دیگری انجام نمی‌شود.
 - hash برابر SHA-256 بایت‌های سریال‌شده است.
 - شناسه نهایی: `sec1_<64 lowercase hex>`.
-- `source_anchor_pointer` باید pointer شاهددار و مشخصی باشد؛ برای sectionهای مشتق از فراداده آزمون، pointer دقیق فیلد(های) سازنده در Manifest ثبت می‌شود. اگر چند pointer سازنده وجود دارد، آرایه pointerها با ترتیب lexical در ورودی canonical قرار می‌گیرد.
+- `source_anchor_pointer` باید pointer شاهددار و مشخصی باشد؛ برای sectionهای مشتق از فراداده آزمون، pointer دقیق فیلد(های) سازنده در Manifest ثبت می‌شود. تمام anchor pointerها در آرایه sorted_anchor_pointers قرار می‌گیرند و پیش از serialization بر اساس ترتیب lexical رشته Unicode مرتب می‌شوند؛ تکرار pointer مجاز نیست.
 - `section_role` یکی از roleهای نام‌گذاری‌شده و ثابت در جدول قواعد همین سند است؛ نام آزاد یا تولیدشده از متن دلخواه مجاز نیست.
 - collision با شناسه دیگر یا ورودی canonical متفاوت که به hash یکسان برسد، blocking است. هیچ شناسه collision را بازنویسی یا کوتاه نکنید.
 
